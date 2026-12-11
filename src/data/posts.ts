@@ -1,5 +1,6 @@
 import type { CountryCode } from "@/data/countries";
 import type { Localized } from "@/i18n";
+import { posts1212 } from "./posts-1212";
 
 export type PostSection = {
   heading: string;
@@ -458,6 +459,7 @@ export const posts: readonly Post[] = [
     relatedCountries: ["jp", "us", "au", "sg", "fr"],
     relatedDeals: ["airalo-esim", "booking-stay", "skyscanner-flight"],
   },
+  ...posts1212,
 ] as const;
 
 export const postBySlug = (slug: string) => posts.find((post) => post.slug === slug);

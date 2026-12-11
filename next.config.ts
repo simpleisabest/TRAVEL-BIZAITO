@@ -10,9 +10,10 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   reactStrictMode: true,
-  // 타입 검사는 `npm run typecheck`(tsc --noEmit)로 따로 돌린다.
-  // 정적 페이지가 700장이라 빌드 안에서 한 번 더 검사하면 시간이 20초 넘게 더 든다.
-  typescript: { ignoreBuildErrors: true },
+  // 타입 검사는 원칙적으로 `npm run typecheck`(tsc --noEmit)로 따로 돌린다.
+  // 로컬처럼 실행 시간이 짧은 환경에서는 `NEXT_SKIP_TYPE_CHECK=1` 로 빌드 안 검사를 건너뛴다.
+  // (CI·배포 빌드는 이 변수를 주지 않으므로 그대로 검사한다.)
+  typescript: { ignoreBuildErrors: process.env.NEXT_SKIP_TYPE_CHECK === "1" },
   experimental: { cpus: 4 },
   env: {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || "https://travel.bizaito.com",

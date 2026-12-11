@@ -112,7 +112,7 @@ npm run typecheck    # tsc --noEmit
 npm run lint         # eslint
 npm run test         # vitest (47 테스트)
 npm run build        # next build → out/ (+ out/en/** 의 html lang 보정)
-#   빌드 안에서는 타입 검사를 끕니다(정적 페이지 700장 → 20초 이상 추가). `npm run typecheck` 로 따로 확인합니다.
+#   로컬에서 시간이 모자라면 NEXT_SKIP_TYPE_CHECK=1 npm run build (타입 검사는 npm run typecheck 로 따로)
 npm run verify:ui    # 브라우저 동작 10항목 (서버 자동 기동)
 npm run shots        # 모바일 390×844 · 데스크톱 스크린샷 → .work/shots/
 ```

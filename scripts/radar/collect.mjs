@@ -61,6 +61,7 @@ const previous = await readPrevious();
 say(`여행 DB 레이더 시작 — ${now.toISOString()}${dryRun ? " (dry)" : ""}`);
 
 const freshItems = [];
+const retainedPrevious = [];
 const sourceReports = [];
 const activeSources = new Set();
 
@@ -76,6 +77,15 @@ async function runSource(id, task) {
     if (result.status === "ok" || result.status === "partial") {
       activeSources.add(id);
       freshItems.push(...result.items);
+      // TourAPI 처럼 하루에 일부 지역만 받는 출처는, 이번에 받지 않은 지역의 이전 수집분을 남긴다.
+      const scopeProvinces = result.scope?.provinces ?? null;
+      if (scopeProvinces) {
+        const freshIds = new Set(result.items.map((item) => item.id));
+        for (const item of previous.items) {
+          if (item.source !== id || freshIds.has(item.id)) continue;
+          if (!scopeProvinces.includes(item.province)) retainedPrevious.push(item);
+        }
+      }
     }
     sourceReports.push({
       id,
@@ -107,7 +117,8 @@ await runSource("tourapi", () => collectTourApi({ key: process.env.TOURAPI_SERVI
 await runSource("gocamping", () => collectGoCamping({ key: process.env.GOCAMPING_SERVICE_KEY, now, log: say }));
 await runSource("kopis", () => collectKopis({ key: process.env.KOPIS_SERVICE_KEY, now, log: say }));
 
-const merged = mergeWithPrevious(previous.items, freshItems, activeSources);
+const previousKept = previous.items.filter((item) => !activeSources.has(item.source));
+const merged = mergeWithPrevious([...previousKept, ...retainedPrevious], freshItems, new Set());
 // 활성 출처(이번에 정상 수집된 출처)의 이전 항목은 새 결과로 대체된다 — 기간이 지난 공연이 남지 않는다.
 const items = merged;
 const stats = buildStats(items);

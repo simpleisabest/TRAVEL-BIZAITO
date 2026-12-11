@@ -53,7 +53,8 @@ TOURAPI_SERVICE_KEY=... node scripts/radar/collect.mjs --only=tourapi
 | KOPIS | 최대 6회 | 오늘~30일 뒤 공연 100건씩 |
 
 TourAPI 는 전국(약 26만 건)을 하루에 받을 수 없어 **9일에 한 바퀴** 돌도록 설계했다. 순환 상태는
-날짜에서 계산하므로 별도 상태 파일이 필요 없다(`rotationFor`).
+날짜에서 계산하므로 별도 상태 파일이 필요 없다(`rotationFor`). 한 회차에 받지 않은 지역의 이전 수집분은
+스냅샷에서 지우지 않고 그대로 남긴다(`scope.provinces`).
 
 ## 3. 스냅샷 구조 (`src/data/radar/latest.json`)
 

@@ -130,7 +130,9 @@ export async function collectTourApi({ key, now = new Date(), log = () => {} }) 
     log(`  TourAPI ${provinceCode} 수집 완료`);
   }
 
-  return { status: "ok", items, calls, note: `호출 ${calls}회` };
+  // 이번 회차에 받은 지역 목록 — 수집기가 이 지역 밖의 이전 수집분을 남기는 데 쓴다.
+  const scope = { provinces: rotationFor(now).map(([, code]) => code) };
+  return { status: "ok", items, calls, note: `호출 ${calls}회`, scope };
 }
 
 /** TourAPI 는 상세조회에서만 주소·개요를 더 준다 — 페이지에서 쓰지 않으므로 목록 필드만 저장한다. */

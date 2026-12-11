@@ -1,0 +1,4 @@
+# Cloudflare Pages — 정적 배포(out/). 서버·DB 없음.
+name = "travel-bizaito"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "out"

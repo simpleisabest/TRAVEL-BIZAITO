@@ -1,0 +1,9 @@
+# 예전 주소·짧은 주소를 언어 경로로 보낸다.
+/guides /ko/guides/ 301
+/deals /ko/deals/ 301
+/events /ko/events/ 301
+/countries /ko/guides/ 301
+/radar /ko/radar/ 301
+/radar/* /ko/radar/:splat 301
+/spot/* /ko/spot/:splat 301
+/theme/* /ko/theme/:splat 301

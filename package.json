@@ -1,0 +1,44 @@
+{
+  "name": "travel-bizaito",
+  "version": "1.0.0",
+  "private": true,
+  "description": "travel.bizaito.com — 비자이토 트립 · 글로벌 여행 큐레이션·할인코드 포털",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack && node scripts/set-html-lang.mjs",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run test:radar && npm run build",
+    "shots": "node scripts/shots.mjs",
+    "verify:ui": "node scripts/verify-interaction.mjs",
+    "assets": "python3 scripts/build-brand-assets.py",
+    "photos": "python3 scripts/fetch-photos-exact.py && python3 scripts/optimize-photos.py",
+    "radar": "node scripts/radar/collect.mjs",
+    "radar:dry": "node scripts/radar/collect.mjs --dry",
+    "test:radar": "node --test scripts/radar/test/radar.test.mjs",
+    "qa:radar": "node scripts/qa-radar.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.38.0",
+    "eslint-config-next": "16.4.0",
+    "playwright": "1.64.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "_note": "Wikimedia Commons 검색어. CC0/PD 실사만 통과. count = 필요한 장수.",
+  "kr": {
+    "count": 2,
+    "terms": [
+      "Gyeongbokgung palace autumn",
+      "Seoul skyline Namsan",
+      "Bukchon hanok village"
+    ]
+  },
+  "jp": {
+    "count": 2,
+    "terms": [
+      "Kyoto Kiyomizu temple",
+      "Tokyo skyline Shinjuku",
+      "Mount Fuji Kawaguchiko"
+    ]
+  },
+  "us": {
+    "count": 2,
+    "terms": [
+      "New York Manhattan skyline",
+      "Grand Canyon south rim",
+      "San Francisco Golden Gate"
+    ]
+  },
+  "vn": {
+    "count": 2,
+    "terms": [
+      "Hoi An ancient town lantern",
+      "Ha Long Bay",
+      "Hanoi old quarter"
+    ]
+  },
+  "th": {
+    "count": 2,
+    "terms": [
+      "Bangkok Wat Arun",
+      "Thailand temple Bangkok",
+      "Grand Palace Bangkok Thailand",
+      "Chiang Mai Thailand temple"
+    ]
+  },
+  "tw": {
+    "count": 2,
+    "terms": [
+      "Taipei 101 skyline",
+      "Jiufen old street",
+      "Taroko gorge"
+    ]
+  },
+  "sg": {
+    "count": 2,
+    "terms": [
+      "Singapore Marina Bay Sands",
+      "Gardens by the Bay",
+      "Merlion Singapore"
+    ]
+  },
+  "au": {
+    "count": 2,
+    "terms": [
+      "Sydney Opera House harbour",
+      "Bondi beach",
+      "Uluru"
+    ]
+  },
+  "fr": {
+    "count": 2,
+    "terms": [
+      "Paris Eiffel Tower",
+      "Montmartre street",
+      "Louvre pyramid"
+    ]
+  },
+  "it": {
+    "count": 2,
+    "terms": [
+      "Rome Colosseum",
+      "Venice canal",
+      "Florence Duomo"
+    ]
+  },
+  "es": {
+    "count": 2,
+    "terms": [
+      "Barcelona Sagrada Familia",
+      "Seville plaza espana",
+      "Madrid street"
+    ]
+  },
+  "blog-winter": {
+    "count": 4,
+    "terms": [
+      "snow covered town winter",
+      "winter street lights",
+      "hot spring snow japan",
+      "winter mountain sunrise"
+    ]
+  },
+  "blog-japan-budget": {
+    "count": 3,
+    "terms": [
+      "tokyo street night",
+      "japanese ryokan room",
+      "japan train station platform"
+    ]
+  },
+  "blog-codes": {
+    "count": 3,
+    "terms": [
+      "airport departure board",
+      "boarding pass",
+      "hotel reception desk"
+    ]
+  },
+  "blog-camping": {
+    "count": 4,
+    "terms": [
+      "winter camping tent snow",
+      "camping stove cooking",
+      "forest campsite morning",
+      "hiking backpack trail"
+    ]
+  },
+  "blog-festival": {
+    "count": 4,
+    "terms": [
+      "paper lantern festival",
+      "fireworks festival japan",
+      "flower festival spring",
+      "traditional festival parade"
+    ]
+  },
+  "blog-money": {
+    "count": 3,
+    "terms": [
+      "credit cards wallet",
+      "currency exchange money",
+      "airport currency counter"
+    ]
+  }
+}

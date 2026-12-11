@@ -1,0 +1,53 @@
+name: travel-db-radar
+
+# 여행 DB 레이더 — 매일 06:30(KST) 공개 데이터를 다시 받아 스냅샷을 커밋한다.
+# 푸시가 되면 Cloudflare Pages 가 그대로 다시 빌드하므로 서버·DB 비용은 0원이다.
+
+on:
+  schedule:
+    - cron: "30 21 * * *" # 21:30 UTC = 06:30 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: travel-db-radar
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect travel DB snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Collector unit tests
+        run: node --test scripts/radar/test/radar.test.mjs
+
+      - name: Collect public sources
+        env:
+          # 키가 없으면 그 출처만 '인증키 대기'로 남고 나머지는 정상 수집된다.
+          TOURAPI_SERVICE_KEY: ${{ secrets.TOURAPI_SERVICE_KEY }}
+          GOCAMPING_SERVICE_KEY: ${{ secrets.GOCAMPING_SERVICE_KEY }}
+          KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
+        run: node scripts/radar/collect.mjs
+
+      - name: Commit refreshed snapshot
+        run: |
+          if git diff --quiet -- src/data/radar/latest.json src/data/radar/runs.jsonl; then
+            echo "travel-db-radar: no change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/radar/latest.json src/data/radar/runs.jsonl
+          git commit -m "chore(radar): refresh travel DB snapshot"
+          git push

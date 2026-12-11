@@ -1,0 +1,92 @@
+import type { MetadataRoute } from "next";
+import { site } from "@/config/site";
+import { countries } from "@/data/countries";
+import { posts } from "@/data/posts";
+import { locales } from "@/i18n";
+import { categoriesWithData, detailItems, provinces, radar, spotPath } from "@/lib/radar";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date("2026-12-08T09:00:00+09:00");
+  const radarUpdated = new Date(radar.generatedAt);
+  const entries: MetadataRoute.Sitemap = [];
+
+  const localized = ["", "guides/", "deals/", "events/"];
+  for (const lang of locales) {
+    for (const path of localized) {
+      entries.push({
+        url: `${site.url}/${lang}/${path}`,
+        lastModified: now,
+        changeFrequency: path === "" ? "daily" : "weekly",
+        priority: path === "" ? 1 : 0.8,
+        alternates: {
+          languages: Object.fromEntries(locales.map((code) => [code, `${site.url}/${code}/${path}`])),
+        },
+      });
+    }
+    for (const country of countries) {
+      entries.push({
+        url: `${site.url}/${lang}/${country.code}/`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.7,
+        alternates: {
+          languages: Object.fromEntries(locales.map((code) => [code, `${site.url}/${code}/${country.code}/`])),
+        },
+      });
+    }
+  }
+
+  entries.push({ url: `${site.url}/blog/`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  for (const post of posts) {
+    entries.push({
+      url: `${site.url}/blog/${post.slug}/`,
+      lastModified: new Date(`${post.updatedAt ?? post.publishedAt}T09:00:00+09:00`),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
+
+  // ── 여행 DB(수집 데이터) — 실제 항목이 있는 주소만 넣는다.
+  entries.push({ url: `${site.url}/ko/radar/`, lastModified: radarUpdated, changeFrequency: "daily", priority: 0.9 });
+  for (const province of provinces) {
+    entries.push({
+      url: `${site.url}/ko/radar/${province.code}/`,
+      lastModified: radarUpdated,
+      changeFrequency: "daily",
+      priority: 0.8,
+    });
+    for (const category of categoriesWithData(province.code)) {
+      entries.push({
+        url: `${site.url}/ko/radar/${province.code}/${category.code}/`,
+        lastModified: radarUpdated,
+        changeFrequency: "weekly",
+        priority: 0.7,
+      });
+    }
+  }
+  for (const category of radar.categories) {
+    if ((radar.stats.byCategory[category.code] ?? 0) > 0) {
+      entries.push({
+        url: `${site.url}/ko/theme/${category.code}/`,
+        lastModified: radarUpdated,
+        changeFrequency: "weekly",
+        priority: 0.7,
+      });
+    }
+  }
+  for (const item of detailItems) {
+    entries.push({
+      url: `${site.url}${spotPath(item)}`,
+      lastModified: new Date(item.collectedAt),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
+
+  for (const path of ["about/", "privacy/", "terms/", "disclosure/"]) {
+    entries.push({ url: `${site.url}/${path}`, lastModified: now, changeFrequency: "yearly", priority: 0.3 });
+  }
+  return entries;
+}

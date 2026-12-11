@@ -127,15 +127,15 @@ export function categoriesWithData(provinceCode: string): { code: RadarCategory;
  * 나머지 항목도 지역×분류 목록 표에 이름·높이·좌표와 지도 링크로 모두 실린다(데이터는 버리지 않는다).
  */
 const DETAIL_RULE: Record<string, { eligible: (item: RadarItem) => boolean; limit: number }> = {
-  mountain: { eligible: (item) => item.sitelinks >= 3, limit: 90 },
-  temple: { eligible: (item) => item.sitelinks >= 1 || Boolean(item.website), limit: 60 },
-  museum: { eligible: (item) => item.sitelinks >= 1 || Boolean(item.website), limit: 80 },
-  beach: { eligible: () => true, limit: 50 },
-  attraction: { eligible: () => true, limit: 40 },
-  park: { eligible: () => true, limit: 20 },
-  lake: { eligible: (item) => item.sitelinks >= 1, limit: 15 },
-  waterfall: { eligible: (item) => item.sitelinks >= 1, limit: 12 },
-  festival: { eligible: (item) => item.sitelinks >= 1, limit: 10 },
+  mountain: { eligible: (item) => item.sitelinks >= 3, limit: 50 },
+  temple: { eligible: (item) => item.sitelinks >= 1 || Boolean(item.website), limit: 35 },
+  museum: { eligible: (item) => item.sitelinks >= 1 || Boolean(item.website), limit: 45 },
+  beach: { eligible: () => true, limit: 30 },
+  attraction: { eligible: () => true, limit: 25 },
+  park: { eligible: () => true, limit: 17 },
+  lake: { eligible: (item) => item.sitelinks >= 1, limit: 8 },
+  waterfall: { eligible: (item) => item.sitelinks >= 1, limit: 6 },
+  festival: { eligible: (item) => item.sitelinks >= 1, limit: 4 },
   camp: { eligible: () => true, limit: 120 },
   performance: { eligible: () => false, limit: 0 },
 };

@@ -21,7 +21,7 @@ import type { Dictionary, Locale } from "@/i18n";
 /** 홈 — 히어로 → 조건 입력 → 경비 도넛 → 추천 여행지 → 일정 → 예약 → 체크리스트 → 가이드 → 축제 → 블로그 → FAQ */
 export function HomePage({ locale, dict, month }: { locale: Locale; dict: Dictionary; month: number }) {
   const featured = deals.filter((deal) =>
-    ["booking-stay", "skyscanner-flight", "klook-japan", "agoda-stay", "airalo-esim", "myrealtrip-activity"].includes(deal.id),
+    ["booking-stay", "aviasales-flight", "klook-japan", "agoda-stay", "airalo-esim", "myrealtrip-activity"].includes(deal.id),
   );
 
   const faqJsonLd = {

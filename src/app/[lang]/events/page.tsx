@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const dict = getDict(locale);
   return {
     title: dict.events.title,
-    description: dict.events.subtitle,
+    description: dict.events.metaDescription ?? dict.events.subtitle,
     alternates: {
       canonical: `/${locale}/events/`,
       languages: Object.fromEntries(locales.map((code) => [code, `/${code}/events/`])),

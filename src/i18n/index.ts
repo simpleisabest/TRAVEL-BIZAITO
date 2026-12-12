@@ -131,6 +131,8 @@ const ko = {
     step: "나라별 가이드",
     title: "나라별 여행 가이드",
     subtitle: "11개국을 예산·최적 시기·입국 안내·추천 일정까지 한 장으로 정리했습니다.",
+    metaDescription:
+      "11개국을 예산·최적 시기·입국 안내·추천 일정까지 한 장으로 정리하고, 처음 떠나는 사람도 바로 쓸 수 있는 준비 순서를 함께 담았습니다.",
     all: "전체",
     asia: "아시아",
     europe: "유럽",
@@ -232,6 +234,8 @@ const ko = {
     step: "축제·캠핑",
     title: "축제 달력과 캠핑·등산",
     subtitle: "국내외 축제를 월별로 모으고, 국내 캠핑장과 등산로를 함께 정리했습니다.",
+    metaDescription:
+      "국내외 축제를 월별로 모으고, 국내 캠핑장과 등산로를 함께 정리했습니다. 이번 달에 떠날 곳을 한 화면에서 고르고 바로 일정을 짤 수 있습니다.",
     monthFilter: "월",
     allMonths: "전체",
     festivalTab: "축제·행사",
@@ -462,6 +466,8 @@ const en: Dict = {
     step: "Country guides",
     title: "Country by country",
     subtitle: "Eleven countries with budget, best months, entry notes and a starter itinerary on one page.",
+    metaDescription:
+      "Eleven countries with budget, best months, entry notes and a starter itinerary on one page.",
     all: "All",
     asia: "Asia",
     europe: "Europe",
@@ -563,6 +569,8 @@ const en: Dict = {
     step: "Festivals & camping",
     title: "Festival calendar, camping and hikes",
     subtitle: "Festivals by month at home and abroad, plus campsites and trails across Korea.",
+    metaDescription:
+      "Festivals by month at home and abroad, plus campsites and trails across Korea.",
     monthFilter: "Month",
     allMonths: "All",
     festivalTab: "Festivals",

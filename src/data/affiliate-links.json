@@ -1,6 +1,19 @@
 {
   "schema": 1,
-  "generatedAt": null,
-  "source": null,
-  "links": {}
+  "generatedAt": "2026-12-12T09:00:37.929Z",
+  "source": "travelpayouts",
+  "links": {
+    "airalo-esim": "https://tp.media/r?campaign_id=541&marker=820906&p=8310&sub_id=airalo-esim&trs=615785&u=https%3A%2F%2Fwww.airalo.com%2F",
+    "aviasales-flight": "https://tp.media/r?campaign_id=100&marker=820906&p=4114&sub_id=aviasales-flight&trs=615785&u=https%3A%2F%2Fwww.aviasales.com%2F",
+    "klook-australia": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-australia&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "klook-europe": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-europe&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "klook-japan": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-japan&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "klook-singapore": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-singapore&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "klook-taiwan": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-taiwan&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "klook-thailand": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-thailand&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "klook-usa": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-usa&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "klook-vietnam": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-vietnam&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "saily-esim": "https://tp.media/r?campaign_id=629&marker=820906&p=8979&sub_id=saily-esim&trs=615785&u=https%3A%2F%2Fsaily.com%2F",
+    "yesim-esim": "https://tp.media/r?campaign_id=224&marker=820906&p=5998&sub_id=yesim-esim&trs=615785&u=https%3A%2F%2Fyesim.app%2F"
+  }
 }

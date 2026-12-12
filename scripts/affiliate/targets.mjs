@@ -2,7 +2,7 @@
  * 제휴 링크 생성 대상 목록.
  *
  * - `travelpayouts`: Travelpayouts 파트너 링크 API 로 자동 변환한다(`npm run affiliate:links`).
- * - `marker`: Travelpayouts 자체 상품이라 링크 API 없이 `?marker=615785` 만 붙이면 추적된다
+ * - `marker`: Travelpayouts 자체 상품이라 링크 API 없이 `?marker=820906` 만 붙이면 추적된다
  *   (src/lib/affiliate.ts 의 withMarker 가 화면 링크에 붙인다). build-links 는 건너뛴다.
  * - `manual`: Travelpayouts 에 없는 곳(국내 OTA·철도·스카이스캐너 등)이라 직접 승인받은
  *   추적 링크를 `npm run affiliate:set -- <id> <url>` 로 넣는다.
@@ -12,7 +12,7 @@
 export const targets = [
   { id: "booking-stay", url: "https://www.booking.com/", network: "travelpayouts" },
   { id: "agoda-stay", url: "https://www.agoda.com/", network: "travelpayouts" },
-  { id: "aviasales-flight", url: "https://www.aviasales.com/", network: "marker" },
+  { id: "aviasales-flight", url: "https://www.aviasales.com/", network: "travelpayouts" },
   { id: "hotellook-stay", url: "https://search.hotellook.com/", network: "marker" },
   { id: "skyscanner-flight", url: "https://www.skyscanner.co.kr/", network: "manual" },
   { id: "myrealtrip-flight", url: "https://www.myrealtrip.com/", network: "manual" },

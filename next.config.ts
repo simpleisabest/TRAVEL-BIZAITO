@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
   // 로컬처럼 실행 시간이 짧은 환경에서는 `NEXT_SKIP_TYPE_CHECK=1` 로 빌드 안 검사를 건너뛴다.
   // (CI·배포 빌드는 이 변수를 주지 않으므로 그대로 검사한다.)
   typescript: { ignoreBuildErrors: process.env.NEXT_SKIP_TYPE_CHECK === "1" },
-  experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS ?? 4) },
+  experimental: {
+    cpus: Number(process.env.NEXT_BUILD_CPUS ?? 4),
+    // 4GB 이하 머신·CI 에서 콜드 빌드가 OOM 으로 죽는 것을 막는다(출력은 동일, 빌드만 느려짐).
+    webpackMemoryOptimizations: process.env.NEXT_LOW_MEM === "1",
+  },
   env: {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || "https://travel.bizaito.com",
   },

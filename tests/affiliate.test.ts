@@ -55,10 +55,10 @@ describe("제휴 링크 계층", () => {
   });
 
   it("Travelpayouts 자체 상품 링크에는 파트너 마커가 붙는다", () => {
-    expect(TRAVELPAYOUTS_MARKER).toBe("615785");
-    expect(withMarker("https://www.aviasales.com/")).toBe("https://www.aviasales.com/?marker=615785");
-    expect(withMarker("https://search.hotellook.com/")).toBe("https://search.hotellook.com/?marker=615785");
-    expect(withMarker("https://www.aviasales.com/?marker=615785")).toBe("https://www.aviasales.com/?marker=615785");
+    expect(TRAVELPAYOUTS_MARKER).toBe("820906");
+    expect(withMarker("https://www.aviasales.com/")).toBe("https://www.aviasales.com/?marker=820906");
+    expect(withMarker("https://search.hotellook.com/")).toBe("https://search.hotellook.com/?marker=820906");
+    expect(withMarker("https://www.aviasales.com/?marker=820906")).toBe("https://www.aviasales.com/?marker=820906");
     // 링크 API 로 받은 남의 브랜드 주소·http·잘못된 값은 그대로 둔다
     expect(withMarker("https://www.agoda.com/")).toBe("https://www.agoda.com/");
     expect(withMarker("https://agoda.tp.st/abc123")).toBe("https://agoda.tp.st/abc123");
@@ -67,8 +67,8 @@ describe("제휴 링크 계층", () => {
   });
 
   it("항공·숙소 카드가 마커 링크로 나간다", () => {
-    expect(dealUrl({ id: "aviasales-flight", url: "https://www.aviasales.com/" })).toContain("marker=615785");
-    expect(dealUrl({ id: "hotellook-stay", url: "https://search.hotellook.com/" })).toContain("marker=615785");
+    expect(dealUrl({ id: "aviasales-flight", url: "https://www.aviasales.com/" })).toContain("marker=820906");
+    expect(dealUrl({ id: "hotellook-stay", url: "https://search.hotellook.com/" })).toContain("marker=820906");
   });
 
   it("지금 상태를 숨기지 않는다 — 승인 전에는 추적 링크 0건", () => {

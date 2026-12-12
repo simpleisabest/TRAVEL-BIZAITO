@@ -19,12 +19,17 @@ type DealLike = { id: string; url: string };
 
 const store = linkStore as LinkStore;
 
-/** Travelpayouts 파트너 ID(2026-12-12 발급). */
-export const TRAVELPAYOUTS_MARKER = "615785";
+/**
+ * Travelpayouts 파트너 ID(marker). 2026-12-12 API 로 확정.
+ * 계정 화면의 `ID 820906` 이 marker 이고, 프로젝트 `Travel` 의 615785 는 trs(프로젝트 ID)다.
+ * 링크 API 는 marker=615785 를 "invalid marker" 로 거절하고 820906 을 받는다.
+ */
+export const TRAVELPAYOUTS_MARKER = "820906";
 
 /**
  * Travelpayouts 자체 상품은 링크 API 없이 `?marker=` 만 붙이면 추적된다.
  * (아비아세일즈 항공 검색 · 호텔룩 숙소 검색 — `https://www.aviasales.com/?marker=ID`)
+ * 아비아세일즈는 링크 API 로도 발급되므로 build-links 가 만든 tp.media 링크가 있으면 그것을 먼저 쓴다.
  * 부킹·아고다·클룩·겟유어가이드·eSIM 은 링크 API 로 발급한 링크가 필요하므로 여기에 넣지 않는다.
  */
 const MARKER_HOSTS = new Set([

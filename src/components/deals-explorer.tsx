@@ -6,6 +6,7 @@ import type { Deal, DealCategory } from "@/data/deals";
 import { dealCopyText } from "@/data/deals";
 import type { Dictionary, Locale } from "@/i18n";
 import { CopyButton } from "@/components/copy-button";
+import { dealUrl } from "@/lib/affiliate";
 
 const CATEGORIES: (DealCategory | "all")[] = ["all", "flight", "stay", "activity", "esim", "car"];
 
@@ -121,7 +122,7 @@ export function DealsExplorer({
                 </div>
 
                 <div className="flex flex-col gap-2 md:items-stretch">
-                  <a href={deal.url} target="_blank" rel="noopener noreferrer" className="btn btn-gold w-full !text-[13px]">
+                  <a href={dealUrl(deal)} target="_blank" rel="noopener noreferrer sponsored" className="btn btn-gold w-full !text-[13px]">
                     {dict.deals.open}
                   </a>
                   <CopyButton

@@ -16,6 +16,8 @@
     "assets": "python3 scripts/build-brand-assets.py",
     "photos": "python3 scripts/fetch-photos-exact.py && python3 scripts/optimize-photos.py",
     "radar": "node scripts/radar/collect.mjs",
+    "affiliate:links": "node scripts/affiliate/build-links.mjs",
+    "affiliate:set": "node scripts/affiliate/build-links.mjs --set",
     "radar:dry": "node scripts/radar/collect.mjs --dry",
     "test:radar": "node --test scripts/radar/test/radar.test.mjs",
     "qa:radar": "node scripts/qa-radar.mjs"

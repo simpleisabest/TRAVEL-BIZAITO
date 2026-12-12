@@ -10,6 +10,7 @@ import { dealById, dealCopyText } from "@/data/deals";
 import { getDict } from "@/i18n";
 import { site } from "@/config/site";
 import { formatDate } from "@/lib/format";
+import { dealUrl } from "@/lib/affiliate";
 
 export const dynamicParams = false;
 
@@ -135,9 +136,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         <div className="flex items-center gap-2">
                           <CopyButton text={dealCopyText(deal, "ko")} label={dict.deals.memoTitle} copiedLabel={dict.deals.copied} compact />
                           <a
-                            href={deal.url}
+                            href={dealUrl(deal)}
                             target="_blank"
-                            rel="noopener noreferrer"
+                            rel="noopener noreferrer sponsored"
                             className="text-[12px] font-bold text-sea hover:underline"
                           >
                             {dict.deals.open} →

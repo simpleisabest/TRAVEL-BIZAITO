@@ -8,6 +8,7 @@ import type { Dictionary, Locale } from "@/i18n";
 import { formatKrwShort, monthLabel } from "@/lib/format";
 import { CopyButton } from "@/components/copy-button";
 import { site } from "@/config/site";
+import { dealUrl } from "@/lib/affiliate";
 
 export function SectionHead({
   eyebrow,
@@ -131,7 +132,7 @@ export function DealsFeed({ locale, dict, deals }: { locale: Locale; dict: Dicti
           <h3 className="mt-2 line-clamp-2 text-[15px] font-extrabold leading-snug">{deal.title[locale]}</h3>
           <p className="mt-1.5 line-clamp-3 flex-1 text-[12.5px] leading-relaxed text-muted">{deal.benefit[locale]}</p>
           <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">
-            <a href={deal.url} target="_blank" rel="noopener noreferrer" className="btn btn-ink !min-h-9 !px-3 !text-[12px]">
+            <a href={dealUrl(deal)} target="_blank" rel="noopener noreferrer sponsored" className="btn btn-ink !min-h-9 !px-3 !text-[12px]">
               {dict.deals.open}
             </a>
             <CopyButton text={dealCopyText(deal, locale)} label={dict.deals.copy} copiedLabel={dict.deals.copied} compact />

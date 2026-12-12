@@ -31,7 +31,7 @@ export const site = {
   },
   /** 제휴 고지 — 여행 링크가 있는 화면마다 이 문장을 그대로 노출한다. */
   affiliateNote: {
-    ko: "이 사이트의 항공·숙소·액티비티 링크는 제휴 프로그램을 통해 연결되며, 예약이 이뤄지면 비자이토가 일정액의 수수료를 받을 수 있습니다. 가격과 조건은 제휴처에서 최종 확인하세요.",
-    en: "Flight, stay and activity links on this site go through affiliate programs. If you book through them, BIZAITO may receive a commission. Prices and terms are confirmed at the partner.",
+    ko: "이 사이트의 항공·숙소·액티비티 링크는 제휴 프로그램을 통해 연결되며, 이 링크를 통해 예약이 이뤄지면 비자이토가 제휴처로부터 일정액의 수수료를 받습니다. 가격과 조건은 제휴처에서 최종 확인하세요.",
+    en: "Flight, stay and activity links on this site go through affiliate programs. When a booking is made through them, BIZAITO receives a commission from the partner. Prices and terms are confirmed at the partner.",
   },
 } as const;

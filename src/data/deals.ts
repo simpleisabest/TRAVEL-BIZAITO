@@ -1,5 +1,6 @@
 import type { CountryCode } from "@/data/countries";
 import type { Localized } from "@/i18n";
+import { dealUrl } from "@/lib/affiliate";
 
 export type DealCategory = "flight" | "stay" | "activity" | "esim" | "car";
 
@@ -64,6 +65,48 @@ export const deals: readonly Deal[] = [
     },
     countries: ALL,
     verifiedAt: "2026-12-08",
+  },
+  {
+    id: "aviasales-flight",
+    partner: { ko: "아비아세일즈", en: "Aviasales" },
+    category: "flight",
+    url: "https://www.aviasales.com/",
+    title: { ko: "항공권 검색 — 출발·도착만 넣고 최저가 비교", en: "Flight search — enter two airports, compare the lowest fares" },
+    benefit: {
+      ko: "세계 100여 개 항공사·여행사 요금을 한 번에 비교합니다. 날짜를 하루 앞뒤로 움직여 보면 같은 노선의 최저가가 달라지는 것을 볼 수 있습니다.",
+      en: "Compare fares from 100+ airlines and agencies at once; shifting the date by a day often changes the lowest fare on the same route.",
+    },
+    terms: {
+      ko: "표시가에는 위탁 수하물·좌석 지정이 빠져 있는 경우가 많습니다. 결제 화면의 총액과 환승 시간을 확인하세요.",
+      en: "Displayed fares often exclude checked baggage and seat selection — check the total and the transit time at checkout.",
+    },
+    memo: {
+      ko: "항공권 검색 메모\n· 출발·도착 공항 코드 확인(같은 도시 여러 공항)\n· 위탁 수하물 포함 여부\n· 환승 시간 90분 이상인지\n· 변경·취소 수수료",
+      en: "Flight search memo\n- Confirm airport codes (cities have several)\n- Checked baggage included?\n- Transit at least 90 minutes?\n- Change and cancellation fees",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "hotellook-stay",
+    partner: { ko: "호텔룩", en: "Hotellook" },
+    category: "stay",
+    url: "https://search.hotellook.com/",
+    title: { ko: "숙소 최저가 비교 — 같은 호텔을 여러 예약처에서", en: "Compare stay prices — the same hotel across booking sites" },
+    benefit: {
+      ko: "한 호텔을 여러 예약 사이트의 가격으로 나란히 보여 줍니다. 조식·무료 취소 조건이 같은 방인지 확인하고 고르세요.",
+      en: "Shows one hotel's price across several booking sites side by side; check that breakfast and cancellation terms match before choosing.",
+    },
+    terms: {
+      ko: "싼 가격은 환불 불가·선결제 조건인 경우가 많습니다. 취소 규정과 도시세 별도 여부를 확인하세요.",
+      en: "The cheapest rates are often non-refundable and prepaid — check the cancellation rules and whether city tax is extra.",
+    },
+    memo: {
+      ko: "숙소 최저가 메모\n· 같은 방·같은 조건인지 확인\n· 무료 취소 마감 시각\n· 조식 포함 여부\n· 도시세·리조트피 별도 여부",
+      en: "Stay price memo\n- Same room and same terms?\n- Free-cancellation deadline\n- Breakfast included?\n- City tax or resort fee extra?",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
   },
   {
     id: "skyscanner-flight",
@@ -443,14 +486,111 @@ export const deals: readonly Deal[] = [
     countries: ["kr"],
     verifiedAt: "2026-12-08",
   },
+  {
+    id: "tripcom-stay",
+    partner: { ko: "트립닷컴", en: "Trip.com" },
+    category: "stay",
+    url: "https://kr.trip.com/",
+    title: { ko: "숙소·항공·기차를 한 화면에서 — 한국어 화면, 원화 표시", en: "Stays, flights and trains in one place — Korean pages, prices in KRW" },
+    benefit: {
+      ko: "170만 개가 넘는 숙박 옵션과 600개 이상 항공사의 항공권을 같은 곳에서 비교합니다. 한국어 화면에 원화로 표시돼 결제 전에 총액을 가늠하기 쉽습니다.",
+      en: "Compare 1.7M+ properties and 600+ airlines in one place, with Korean pages and prices shown in KRW so the total is easy to read before paying.",
+    },
+    terms: {
+      ko: "세금·수수료 포함 여부는 상품마다 다릅니다. 결제 화면의 총액과 무료 취소 마감 시각을 확인하세요.",
+      en: "Tax and fee inclusion differs by product — check the total and the free-cancellation deadline on the payment screen.",
+    },
+    memo: {
+      ko: "트립닷컴 메모\n· 호텔 이름보다 체크인 날짜와 인원 먼저\n· 조식 포함 여부\n· 무료 취소 마감 시각\n· 공항에서 숙소까지 이동 시간",
+      en: "Trip.com memo\n- Dates and guests before hotel names\n- Breakfast included or not\n- Free-cancellation deadline\n- Travel time from the airport",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "getyourguide-activity",
+    partner: { ko: "겟유어가이드", en: "GetYourGuide" },
+    category: "activity",
+    url: "https://www.getyourguide.com/ko-kr/",
+    title: { ko: "유럽·미주 현지 투어와 입장권 — 시작 시간이 분명한 상품", en: "Local tours and tickets in Europe and the Americas — clear start times" },
+    benefit: {
+      ko: "6만 8천 개가 넘는 투어·액티비티를 도시별로 찾습니다. 만나는 장소와 시작 시간이 상품 페이지에 적혀 있어 일정에 넣기 쉽습니다.",
+      en: "Find 68,000+ tours and activities by city, with the meeting point and start time written on each product page.",
+    },
+    terms: {
+      ko: "무료 취소와 나중 결제는 상품마다 조건이 다릅니다. 예약 화면의 취소 규정을 확인하세요.",
+      en: "Free cancellation and pay-later depend on the product — check the cancellation terms at checkout.",
+    },
+    memo: {
+      ko: "겟유어가이드 메모\n· 만나는 장소와 시작 시간\n· 한국어 가이드 여부\n· 무료 취소 마감 시각\n· 우천 시 진행 여부",
+      en: "GetYourGuide memo\n- Meeting point and start time\n- Korean-speaking guide or not\n- Free-cancellation deadline\n- Rain policy",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "yesim-esim",
+    partner: { ko: "예심", en: "Yesim" },
+    category: "esim",
+    url: "https://yesim.app/",
+    title: { ko: "150개국 eSIM — 지역·글로벌 요금제를 필요한 만큼", en: "eSIM for 150+ countries — regional and global plans" },
+    benefit: {
+      ko: "스위스 기반 eSIM 사업자로, 150개국 이상에서 선불 요금제를 판매합니다. 나라별·지역별·글로벌 요금제 중에서 일정에 맞춰 고를 수 있습니다.",
+      en: "A Switzerland-based eSIM provider selling prepaid plans in 150+ countries, with country, regional and global options to match the trip.",
+    },
+    terms: {
+      ko: "쓰는 휴대폰이 eSIM을 지원하는지 먼저 확인하세요. 설치 후 환불은 사용 여부에 따라 달라집니다.",
+      en: "Check that your phone supports eSIM first; refunds after installation depend on whether the plan was used.",
+    },
+    memo: {
+      ko: "eSIM 메모\n· 내 폰이 eSIM 지원 기종인지\n· 출국 전 집 와이파이에서 설치\n· 데이터 전용인지 번호 포함인지\n· 남은 데이터 이월 여부",
+      en: "eSIM memo\n- Does my phone support eSIM\n- Install at home before flying\n- Data-only or with a number\n- Does unused data roll over",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "saily-esim",
+    partner: { ko: "세일리", en: "Saily" },
+    category: "esim",
+    url: "https://saily.com/",
+    title: { ko: "200개국 데이터 전용 eSIM — QR로 설치, 원래 유심은 그대로", en: "Data-only eSIM for 200+ countries — install by QR, keep your own SIM" },
+    benefit: {
+      ko: "노드시큐리티(NordVPN 제작사)가 만든 데이터 전용 eSIM입니다. QR 코드나 앱으로 설치하고, 원래 유심은 전화·문자용으로 그대로 둡니다.",
+      en: "A data-only eSIM from Nord Security (the makers of NordVPN). Install by QR code or in the app and keep your own SIM for calls and texts.",
+    },
+    terms: {
+      ko: "데이터 전용이라 전화번호는 생기지 않습니다. 기기 지원 여부와 요금제 기간을 결제 전에 확인하세요.",
+      en: "Data-only, so there is no phone number. Check device support and plan length before paying.",
+    },
+    memo: {
+      ko: "Saily 메모\n· 데이터 전용(번호 없음)\n· 설치 QR 캡처 보관\n· 요금제 기간과 데이터량\n· 도착 공항에서 자동 연결되는지",
+      en: "Saily memo\n- Data-only (no number)\n- Save the install QR\n- Plan length and data amount\n- Auto-connect on landing",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
 ] as const;
 
 export const dealById = (id: string) => deals.find((deal) => deal.id === id);
 
-export function dealsForCountry(code: string, limit = 6): Deal[] {
-  return deals
-    .filter((deal) => deal.countries === "all" || deal.countries.includes(code as never))
-    .slice(0, limit);
+/**
+ * 나라별 제휴 목록.
+ * `preferred`(나라별로 큐레이션한 id 목록)를 먼저 놓고, 남는 자리는 전 세계 공통 제휴로 채운다.
+ * 큐레이션 id 가 사라지면 그 자리는 공통 제휴가 대신하므로 화면이 비지 않는다.
+ */
+export function dealsForCountry(code: string, limit = 6, preferred: readonly string[] = []): Deal[] {
+  const picked: Deal[] = [];
+  for (const id of preferred) {
+    const deal = dealById(id);
+    if (deal && !picked.some((row) => row.id === deal.id)) picked.push(deal);
+  }
+  for (const deal of deals) {
+    if (picked.length >= limit) break;
+    if (picked.some((row) => row.id === deal.id)) continue;
+    if (deal.countries === "all" || deal.countries.includes(code as never)) picked.push(deal);
+  }
+  return picked.slice(0, limit);
 }
 
 export const dealCategories: DealCategory[] = ["flight", "stay", "activity", "esim", "car"];
@@ -473,7 +613,7 @@ export function dealCopyText(deal: Deal, locale: "ko" | "en"): string {
           `혜택: ${benefit}`,
           `조건: ${terms}`,
           deal.code ? `코드: ${deal.code}` : "코드: 제휴처 발급 후 자동 반영",
-          `링크: ${deal.url}`,
+          `링크: ${dealUrl(deal)}`,
           `확인 시점: ${deal.verifiedAt}`,
           "",
           memo,
@@ -484,7 +624,7 @@ export function dealCopyText(deal: Deal, locale: "ko" | "en"): string {
           `Offer: ${benefit}`,
           `Terms: ${terms}`,
           deal.code ? `Code: ${deal.code}` : "Code: issued by the partner",
-          `Link: ${deal.url}`,
+          `Link: ${dealUrl(deal)}`,
           `Checked: ${deal.verifiedAt}`,
           "",
           memo,

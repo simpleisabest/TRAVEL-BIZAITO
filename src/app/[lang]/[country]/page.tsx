@@ -10,6 +10,7 @@ import { festivalsForCountry } from "@/data/festivals";
 import { getDict, isLocale, locales, type Locale } from "@/i18n";
 import { site } from "@/config/site";
 import { formatKrw, formatKrwShort, monthLabel } from "@/lib/format";
+import { dealUrl } from "@/lib/affiliate";
 import { buildChecklist, buildItinerary, planBudget } from "@/lib/trip-engine";
 import { LINE_COLORS } from "@/lib/colors";
 
@@ -59,7 +60,7 @@ export default async function CountryPage({ params }: { params: Promise<{ lang: 
   const budget = planBudget({ origin: "kr", dest: country.code, days: 4, party: 1, style: "balanced", themes: [] });
   const itinerary = buildItinerary(country, 4, []);
   const checklist = buildChecklist(country);
-  const countryDeals = dealsForCountry(country.code, 6);
+  const countryDeals = dealsForCountry(country.code, 6, country.deals);
   const countryFestivals = festivalsForCountry(country.code);
   const others = countries.filter((c) => c.code !== country.code).slice(0, 4);
 
@@ -288,9 +289,9 @@ export default async function CountryPage({ params }: { params: Promise<{ lang: 
                   <p className="mt-1 text-[13px] font-bold leading-snug">{deal.title[locale]}</p>
                   <div className="mt-2 flex items-center gap-2">
                     <a
-                      href={deal.url}
+                      href={dealUrl(deal)}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener noreferrer sponsored"
                       className="text-[12px] font-bold text-sea hover:underline"
                     >
                       {dict.deals.open} →

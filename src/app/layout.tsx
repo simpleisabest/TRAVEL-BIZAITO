@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { site } from "@/config/site";
 import { ThemeScript } from "@/components/theme-script";
+import { TravelpayoutsDrive } from "@/components/travelpayouts-drive";
 import { PwaRegister } from "@/components/pwa-register";
 
 export const metadata: Metadata = {
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" suppressHydrationWarning>
       <head>
         <ThemeScript />
+        <TravelpayoutsDrive />
         <link rel="alternate" type="application/rss+xml" title={`${site.name} 블로그`} href="/rss.xml" />
         <script
           type="application/ld+json"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dealCopyText, deals, dealsForCountry, dealCategories } from "@/data/deals";
+import { dealById, dealCopyText, deals, dealsForCountry, dealCategories } from "@/data/deals";
 import { countries } from "@/data/countries";
 import { hasMarkdownSymbols } from "@/lib/trip-engine";
 
@@ -37,6 +37,24 @@ describe("deals", () => {
     for (const country of countries) {
       expect(dealsForCountry(country.code).length).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it("나라별 큐레이션 제휴 id 가 모두 실제 제휴로 이어진다", () => {
+    for (const country of countries) {
+      expect(country.deals.length, country.code).toBeGreaterThanOrEqual(3);
+      for (const id of country.deals) {
+        expect(dealById(id), `${country.code}:${id}`).toBeDefined();
+      }
+    }
+  });
+
+  it("나라 페이지는 큐레이션 제휴를 먼저 놓는다", () => {
+    const rows = dealsForCountry("jp", 6, ["klook-japan", "airalo-esim"]);
+    expect(rows[0].id).toBe("klook-japan");
+    expect(rows[1].id).toBe("airalo-esim");
+    expect(rows.length).toBeLessThanOrEqual(6);
+    // 없는 id 를 넣어도 화면이 비지 않는다
+    expect(dealsForCountry("jp", 6, ["no-such-deal"]).length).toBeGreaterThanOrEqual(3);
   });
 });
 

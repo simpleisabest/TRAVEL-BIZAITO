@@ -8,6 +8,7 @@ import { dealCopyText } from "@/data/deals";
 import { themeKeys, themeLabels } from "@/data/themes";
 import type { Dictionary } from "@/i18n";
 import { formatKrw, formatKrwShort } from "@/lib/format";
+import { dealUrl } from "@/lib/affiliate";
 import { LINE_COLORS } from "@/lib/colors";
 import { writeKey, useStoredJson } from "@/lib/storage";
 import {
@@ -434,7 +435,7 @@ export function PlanExperience({ locale, dict, countries, deals, initialDest, mo
                   {deal.partner[locale]} · {dict.deals.verified} {deal.verifiedAt}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-                  <a href={deal.url} target="_blank" rel="noopener noreferrer" className="btn btn-ink !min-h-9 !px-3 !text-[12.5px]">
+                  <a href={dealUrl(deal)} target="_blank" rel="noopener noreferrer sponsored" className="btn btn-ink !min-h-9 !px-3 !text-[12.5px]">
                     {dict.booking.open}
                   </a>
                   <CopyButton text={dealCopyText(deal, locale)} label={dict.booking.copy} copiedLabel={dict.booking.copied} compact />

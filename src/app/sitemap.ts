@@ -88,5 +88,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const path of ["about/", "privacy/", "terms/", "disclosure/"]) {
     entries.push({ url: `${site.url}/${path}`, lastModified: now, changeFrequency: "yearly", priority: 0.3 });
   }
+  // Édition française (écrite en français) : calculateur de budget voyage.
+  entries.push({
+    url: `${site.url}/fr/`,
+    lastModified: new Date("2026-12-12T00:00:00+09:00"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: { languages: { fr: `${site.url}/fr/`, ko: `${site.url}/ko/`, en: `${site.url}/en/` } },
+  });
   return entries;
 }

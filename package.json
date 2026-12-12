@@ -5,7 +5,7 @@
   "description": "travel.bizaito.com — 비자이토 트립 · 글로벌 여행 큐레이션·할인코드 포털",
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack && node scripts/set-html-lang.mjs",
+    "build": "next build --webpack && node scripts/set-html-lang.mjs && node scripts/fix-fr-page.mjs",
     "start": "node scripts/serve.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

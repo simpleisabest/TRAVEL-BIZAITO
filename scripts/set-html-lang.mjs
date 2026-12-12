@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 정적 내보내기에는 페이지별 <html lang> 을 서버에서 바꿀 방법이 없어
- * 영어 경로(out/en/**)의 정적 HTML 만 lang="en" 으로 다시 쓴다.
+ * 영어 경로(out/en/**)와 불어 경로(out/fr/**)의 정적 HTML 의 lang 만 다시 쓴다.
  * (런타임에는 HtmlLang 컴포넌트가 한 번 더 맞춘다.)
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -19,9 +19,15 @@ function walk(dir, files = []) {
 }
 
 let changed = 0;
-for (const lang of ["en"]) {
+for (const lang of ["en", "fr"]) {
   const root = join(OUT, lang);
-  for (const file of walk(root)) {
+  let files = [];
+  try {
+    files = walk(root);
+  } catch {
+    continue;
+  }
+  for (const file of files) {
     const html = readFileSync(file, "utf8");
     const next = html.replace(/<html lang="ko"/, `<html lang="${lang}"`);
     if (next !== html) {

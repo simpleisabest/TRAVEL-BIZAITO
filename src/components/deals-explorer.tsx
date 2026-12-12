@@ -8,7 +8,17 @@ import type { Dictionary, Locale } from "@/i18n";
 import { CopyButton } from "@/components/copy-button";
 import { dealUrl } from "@/lib/affiliate";
 
-const CATEGORIES: (DealCategory | "all")[] = ["all", "flight", "stay", "activity", "esim", "car"];
+const CATEGORIES: (DealCategory | "all")[] = [
+  "all",
+  "flight",
+  "stay",
+  "activity",
+  "esim",
+  "car",
+  "transfer",
+  "luggage",
+  "compensation",
+];
 
 export function DealsExplorer({
   locale,

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { DealsExplorer } from "@/components/deals-explorer";
@@ -39,6 +40,12 @@ export default async function DealsPage({ params }: { params: Promise<{ lang: st
         <h1 className="display mt-2 max-w-[26ch] text-[32px] md:text-[44px]">{dict.deals.title}</h1>
         <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-muted">{dict.deals.subtitle}</p>
         <p className="mt-3 max-w-3xl border-l-2 border-gold pl-3 text-[12px] leading-relaxed text-muted">{dict.deals.codeNote}</p>
+        <Link
+          href={`/${lang}/#toolkit`}
+          className="mt-3 inline-block text-[12.5px] font-bold text-gold hover:underline"
+        >
+          {dict.toolkit.step} · {dict.toolkit.title} →
+        </Link>
 
         <DealsExplorer locale={lang} dict={dict} deals={deals} countries={countries} />
 

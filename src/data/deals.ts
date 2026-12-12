@@ -2,7 +2,15 @@ import type { CountryCode } from "@/data/countries";
 import type { Localized } from "@/i18n";
 import { dealUrl } from "@/lib/affiliate";
 
-export type DealCategory = "flight" | "stay" | "activity" | "esim" | "car";
+export type DealCategory =
+  | "flight"
+  | "stay"
+  | "activity"
+  | "esim"
+  | "car"
+  | "transfer"
+  | "luggage"
+  | "compensation";
 
 export type Deal = {
   id: string;
@@ -570,6 +578,384 @@ export const deals: readonly Deal[] = [
     countries: ALL,
     verifiedAt: "2026-12-12",
   },
+  {
+    id: "kiwi-flight",
+    partner: { ko: "키위닷컴", en: "Kiwi.com" },
+    category: "flight",
+    url: "https://www.kiwi.com/",
+    title: { ko: "여러 항공사를 조합한 최저가 항공권 검색", en: "Flight search that combines separate airlines" },
+    benefit: {
+      ko: "직항이 없거나 비싼 구간을 다른 항공사 조합으로 찾아 줍니다. 환승 시간과 위탁 수하물이 한 번에 결제되는지 확인하세요.",
+      en: "Finds routes by combining separate airlines when nonstop is missing or expensive. Check the connection time and whether checked bags are in the same booking.",
+    },
+    terms: {
+      ko: "조합 항공권은 한 구간이 지연되면 다음 구간 보호가 항공사 규정에 따라 다릅니다. 환승 최소 시간과 셀프 체크인 여부를 확인하세요.",
+      en: "On self-transfer itineraries, protection when a leg is delayed depends on the airline rules. Check the minimum connection time and self check-in.",
+    },
+    memo: {
+      ko: "키위 항공권 메모\n· 환승이 셀프인지 한 번에 결제인지\n· 환승 공항에서 터미널 이동 시간\n· 위탁 수하물 포함 여부\n· 지연 시 다음 구간 보호 규정",
+      en: "Kiwi flight memo\n- Self-transfer or single ticket\n- Terminal transfer time at the stop\n- Checked bags included\n- Protection if a leg is delayed",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "welcomepickups-transfer",
+    partner: { ko: "웰컴 픽업스", en: "Welcome Pickups" },
+    category: "transfer",
+    url: "https://www.welcomepickups.com/",
+    title: { ko: "공항 도착, 기사가 이름표를 들고 기다리는 픽업", en: "Airport pickup with a driver holding your name" },
+    benefit: {
+      ko: "도착 터미널에서 기사가 이름을 들고 기다리고 숙소까지 바로 갑니다. 요금을 미리 결제하고 현지 통화를 준비하지 않아도 됩니다.",
+      en: "A driver waits at arrivals with your name and takes you straight to the stay. The fare is paid ahead, so no local cash is needed.",
+    },
+    terms: {
+      ko: "도시별 운영 여부가 다르니 예약 화면에서 도시를 먼저 확인하세요. 항공편 지연 시 대기 조건도 함께 확인하세요.",
+      en: "City coverage differs, so check your city on the booking screen, along with the waiting rule if the flight is delayed.",
+    },
+    memo: {
+      ko: "공항 픽업 메모\n· 도착 터미널과 항공편 번호\n· 짐 개수와 크기\n· 만남 장소 안내문 캡처\n· 기사 이름과 연락처 저장",
+      en: "Airport pickup memo\n- Arrival terminal and flight number\n- Number and size of bags\n- Save the meeting point note\n- Driver name and phone",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "kiwitaxi-transfer",
+    partner: { ko: "키위택시", en: "Kiwitaxi" },
+    category: "transfer",
+    url: "https://www.kiwitaxi.com/",
+    title: { ko: "공항과 숙소 사이 고정 요금 공항 택시", en: "Fixed-price airport transfers" },
+    benefit: {
+      ko: "도착 공항과 숙소 주소를 넣으면 차종별 고정 요금 견적이 나옵니다. 밤 도착이나 새벽 출발처럼 택시를 잡기 어려운 시간에 씁니다.",
+      en: "Enter the airport and the stay address to get fixed prices by car class. Useful for late arrivals and dawn departures when hailing a taxi is hard.",
+    },
+    terms: {
+      ko: "요금은 차종·거리·대기 시간에 따라 다릅니다. 결제 통화와 취소 마감 시각은 예약 화면에서 확인하세요.",
+      en: "Prices depend on car class, distance and waiting time. Check the currency and cancellation deadline on the booking screen.",
+    },
+    memo: {
+      ko: "공항 택시 메모\n· 도착 시각과 항공편 번호\n· 짐이 많으면 큰 차종\n· 취소 마감 시각\n· 기사 연락 방법",
+      en: "Airport taxi memo\n- Arrival time and flight number\n- Larger car class for big bags\n- Cancellation deadline\n- How to reach the driver",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "gettransfer-car",
+    partner: { ko: "겟트랜스퍼", en: "GetTransfer" },
+    category: "transfer",
+    url: "https://gettransfer.com/",
+    title: { ko: "기사들이 가격을 제시하는 공항·도시 간 이동", en: "Airport and intercity rides where drivers bid" },
+    benefit: {
+      ko: "구간과 시간을 올리면 현지 기사들이 가격을 제시하고, 마음에 드는 제안을 고릅니다. 장거리 이동이나 여러 명이 함께 탈 때 비교가 됩니다.",
+      en: "Post the route and time, then local drivers make offers and you pick one. Useful for longer rides and groups.",
+    },
+    terms: {
+      ko: "표시 요금에 통행료·대기료가 포함되는지 제안마다 다릅니다. 결제 전에 포함 항목을 확인하세요.",
+      en: "Whether tolls and waiting time are included differs by offer. Check what is included before paying.",
+    },
+    memo: {
+      ko: "기사 제안 비교 메모\n· 포함 항목(통행료·대기료)\n· 차종과 좌석 수\n· 짐 실을 공간\n· 도착 시간 약속 지키는지 후기 확인",
+      en: "Driver offer memo\n- Inclusions such as tolls and waiting\n- Car class and seats\n- Luggage space\n- Reviews for on-time pickup",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "intuitravel-activities",
+    partner: { ko: "인튜이 트래블", en: "Intui.travel" },
+    category: "transfer",
+    url: "https://intui.travel/",
+    title: { ko: "호텔과 공항 사이 이동, 투어까지 한 화면", en: "Hotel and airport transfers plus day tours" },
+    benefit: {
+      ko: "공항·호텔·항구 사이 이동과 짧은 투어를 같은 화면에서 찾습니다. 여러 나라를 도는 일정에서 구간별로 비교하기 좋습니다.",
+      en: "Find transfers between airports, hotels and ports along with short tours in one place, handy for multi-country routes.",
+    },
+    terms: {
+      ko: "도시마다 제공하는 구간이 다릅니다. 예약 전에 만남 장소와 취소 규정을 확인하세요.",
+      en: "Available routes differ by city. Check the meeting point and cancellation terms before booking.",
+    },
+    memo: {
+      ko: "이동 예약 메모\n· 호텔 정확한 주소\n· 도착 터미널 번호\n· 짐 개수\n· 취소 마감 시각",
+      en: "Transfer memo\n- Exact hotel address\n- Arrival terminal number\n- Number of bags\n- Cancellation deadline",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "localrent-car",
+    partner: { ko: "로컬렌트", en: "Localrent" },
+    category: "car",
+    url: "https://localrent.com/",
+    title: { ko: "현지 렌터카 업체끼리 조건 비교", en: "Compare local rental companies" },
+    benefit: {
+      ko: "대형 브랜드보다 저렴한 현지 렌터카 업체를 비교합니다. 공항 밖 픽업 지점이 많은 대신 보증금과 보험 조건을 잘 봐야 합니다.",
+      en: "Compares local rental firms that often undercut the big brands. Pickup is frequently off-airport, so read the deposit and insurance terms.",
+    },
+    terms: {
+      ko: "보증금 한도와 면책 보험 포함 여부가 업체마다 다릅니다. 국제 운전면허증 필요 여부도 함께 확인하세요.",
+      en: "Deposit holds and insurance coverage differ by company. Check whether an international driving permit is required.",
+    },
+    memo: {
+      ko: "렌터카 메모\n· 보증금 한도와 결제 방식\n· 면책 보험 포함 여부\n· 픽업 지점이 공항 안인지 밖인지\n· 반납 시 주유 조건",
+      en: "Rental car memo\n- Deposit amount and payment method\n- Insurance included\n- Airport or off-airport pickup\n- Fuel policy on return",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "economybookings-car",
+    partner: { ko: "이코노미부킹스", en: "EconomyBookings" },
+    category: "car",
+    url: "https://www.economybookings.com/",
+    title: { ko: "렌터카 여러 업체 가격과 보험 조건 비교", en: "Rental cars compared by price and insurance" },
+    benefit: {
+      ko: "한 화면에서 여러 렌터카 업체의 가격과 보험 조건을 나란히 봅니다. 무료 취소가 되는 상품을 골라 두고 일정이 바뀌면 정리하기 좋습니다.",
+      en: "See several rental companies side by side by price and insurance, and hold a free-cancellation rate in case the plan shifts.",
+    },
+    terms: {
+      ko: "최저가 상품은 보험 미포함이 많습니다. 현장 결제 금액과 자기부담금을 결제 전에 확인하세요.",
+      en: "The cheapest rates often exclude insurance. Check the amount payable at the counter and the excess before paying.",
+    },
+    memo: {
+      ko: "렌터카 비교 메모\n· 보험 포함 최종 가격\n· 무료 취소 마감\n· 운전자 나이 조건\n· 반납 지점 영업 시간",
+      en: "Car comparison memo\n- Final price with insurance\n- Free-cancellation deadline\n- Driver age rules\n- Return desk opening hours",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "qeeq-car",
+    partner: { ko: "큐이크", en: "QEEQ" },
+    category: "car",
+    url: "https://www.qeeq.com/",
+    title: { ko: "렌터카 가격 비교와 무료 취소 조건", en: "Rental car comparison with free cancellation" },
+    benefit: {
+      ko: "주요 렌터카 브랜드의 요금을 같은 조건으로 비교합니다. 같은 차종이라도 인수 지점에 따라 요금이 갈리는 것을 볼 수 있습니다.",
+      en: "Compares major rental brands on the same dates. The same car class often costs different amounts by pickup location.",
+    },
+    terms: {
+      ko: "표시 요금은 세금 포함 여부가 상품마다 다릅니다. 운전자 추가 요금과 보험 조건을 함께 확인하세요.",
+      en: "Whether taxes are included differs by rate. Check the additional driver fee and insurance terms too.",
+    },
+    memo: {
+      ko: "렌터카 메모\n· 공항 인수와 시내 인수 요금 차이\n· 추가 운전자 요금\n· 주유 정책\n· 반납 후 보증금 해제 기간",
+      en: "Rental memo\n- Airport versus city pickup price\n- Additional driver fee\n- Fuel policy\n- Deposit release time after return",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "airhelp-compensation",
+    partner: { ko: "에어헬프", en: "AirHelp" },
+    category: "compensation",
+    url: "https://www.airhelp.com/",
+    title: { ko: "항공편 지연·결항 보상금 청구 대행", en: "Claim compensation for delayed or cancelled flights" },
+    benefit: {
+      ko: "항공편 번호와 날짜를 넣으면 보상 대상인지 확인해 줍니다. EU 규정처럼 일정 금액이 정해진 보상을 대신 청구합니다.",
+      en: "Enter the flight number and date to see whether compensation applies, then let them claim the fixed amount set by rules such as EU regulation.",
+    },
+    terms: {
+      ko: "보상 여부는 지연 원인과 노선에 따라 갈립니다. 보상받을 때만 수수료를 내는 구조이며 비율은 신청 화면에서 확인하세요.",
+      en: "Eligibility depends on the cause of the delay and the route. The fee is charged only on success, with the rate shown on the claim screen.",
+    },
+    memo: {
+      ko: "보상 청구 메모\n· 항공편 번호와 날짜\n· 실제 도착 시각 기록\n· 탑승권과 예약 확인서\n· 항공사에 이미 청구했는지",
+      en: "Claim memo\n- Flight number and date\n- Actual arrival time\n- Boarding pass and booking confirmation\n- Whether the airline was already asked",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "compensair-compensation",
+    partner: { ko: "컴펜세어", en: "Compensair" },
+    category: "compensation",
+    url: "https://www.compensair.com/",
+    title: { ko: "지연·결항·탑승 거절 보상 확인", en: "Check compensation for delays, cancellations and denied boarding" },
+    benefit: {
+      ko: "항공편 정보를 넣어 보상 대상 여부를 먼저 확인하고, 해당되면 청구를 맡깁니다. 여러 항공사 사건을 한곳에서 진행합니다.",
+      en: "Check eligibility from your flight details, then hand over the claim if it applies, across several airlines in one place.",
+    },
+    terms: {
+      ko: "성공 보수 방식이며 비율은 사건과 확인 화면에 따라 다릅니다. 이미 항공사에서 받은 금액이 있으면 알려야 합니다.",
+      en: "It works on success fees that vary by case and are shown before you confirm. Tell them about any amount already paid by the airline.",
+    },
+    memo: {
+      ko: "보상 확인 메모\n· 출발·도착 공항\n· 지연 시간\n· 결항 통지 시각\n· 대체 항공편 제공 여부",
+      en: "Compensation memo\n- Departure and arrival airports\n- Length of delay\n- When the cancellation was notified\n- Whether a replacement flight was offered",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "radicalstorage-luggage",
+    partner: { ko: "래디컬 스토리지", en: "Radical Storage" },
+    category: "luggage",
+    url: "https://radicalstorage.com/",
+    title: { ko: "도시 상점·카페에 짐 맡기기", en: "Leave bags at shops and cafes in the city" },
+    benefit: {
+      ko: "역과 관광지 근처 상점에 시간 단위로 짐을 맡깁니다. 체크인 전 도착이나 체크아웃 후 출발 사이 몇 시간을 가볍게 다닐 수 있습니다.",
+      en: "Store bags by the hour at shops near stations and sights, so the gap before check-in or after check-out is spent hands-free.",
+    },
+    terms: {
+      ko: "보관 장소 영업 시간과 짐 크기 제한이 지점마다 다릅니다. 예약 전에 지점 위치와 마감 시각을 확인하세요.",
+      en: "Opening hours and bag size limits differ by location. Check the spot and its closing time before booking.",
+    },
+    memo: {
+      ko: "짐 보관 메모\n· 지점 영업 시간과 마감 시각\n· 큰 캐리어 보관 가능 여부\n· 예약 확인 화면 캡처\n· 찾을 때 필요한 예약 번호",
+      en: "Luggage storage memo\n- Spot hours and last drop-off\n- Whether large suitcases fit\n- Save the confirmation screen\n- Booking number for pickup",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "tiqets-activities",
+    partner: { ko: "티켓츠", en: "Tiqets" },
+    category: "activity",
+    url: "https://www.tiqets.com/",
+    title: { ko: "박물관·미술관 입장권을 휴대폰으로", en: "Museum and attraction tickets on your phone" },
+    benefit: {
+      ko: "유럽과 미국 도시의 박물관·전망대 입장권을 시간 지정으로 예약하고 휴대폰 QR로 입장합니다. 현장 매표 줄을 피할 때 씁니다.",
+      en: "Book timed entry for museums and observation decks in European and US cities, then enter with a QR code on your phone instead of queueing.",
+    },
+    terms: {
+      ko: "입장 시간 지정 상품은 늦으면 입장이 제한될 수 있습니다. 취소 가능 여부는 상품별로 다릅니다.",
+      en: "Timed tickets may refuse late entry, and cancellation rules differ by ticket.",
+    },
+    memo: {
+      ko: "입장권 메모\n· 입장 시간 30분 전 도착\n· 휴관일 확인\n· 오디오 가이드 포함 여부\n· QR 화면 밝기 올려 두기",
+      en: "Ticket memo\n- Arrive 30 minutes before the slot\n- Check closing days\n- Audio guide included\n- Brightness up for the QR code",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "kkday-activities",
+    partner: { ko: "케이케이데이", en: "KKday" },
+    category: "activity",
+    url: "https://www.kkday.com/",
+    title: { ko: "아시아 현지 투어·교통패스·입장권", en: "Asia tours, transport passes and tickets" },
+    benefit: {
+      ko: "일본·대만·동남아의 현지 투어와 공항철도 패스, 입장권을 한곳에서 예약합니다. 한국어 후기가 붙은 상품을 골라 볼 수 있습니다.",
+      en: "Book local tours, airport rail passes and tickets across Japan, Taiwan and Southeast Asia, with Korean-language reviews on many products.",
+    },
+    terms: {
+      ko: "투어마다 모이는 장소와 취소 마감이 다릅니다. 우천 시 진행 여부와 한국어 가이드 여부를 확인하세요.",
+      en: "Meeting points and cancellation deadlines differ by tour. Check the rain policy and whether a Korean-speaking guide is included.",
+    },
+    memo: {
+      ko: "현지 투어 메모\n· 모이는 장소와 시간\n· 한국어 가이드 여부\n· 우천 취소 규정\n· 바우처 화면 캡처",
+      en: "Local tour memo\n- Meeting point and time\n- Korean-speaking guide\n- Rain cancellation rule\n- Save the voucher screen",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "gocity-passes",
+    partner: { ko: "고시티", en: "Go City" },
+    category: "activity",
+    url: "https://gocity.com/",
+    title: { ko: "도시 명소 여러 곳을 한 장으로", en: "One pass for several city attractions" },
+    benefit: {
+      ko: "뉴욕·런던·파리 같은 도시에서 명소 입장을 묶은 패스를 판매합니다. 하루에 두세 곳 이상 들어갈 계획이면 개별 입장권보다 싸게 나옵니다.",
+      en: "Sells passes bundling attraction entry in cities such as New York, London and Paris. Two or three visits a day usually costs less than single tickets.",
+    },
+    terms: {
+      ko: "패스마다 포함 명소와 사용 기간이 다릅니다. 실제로 갈 곳이 포함되어 있는지 먼저 확인하세요.",
+      en: "Included attractions and validity differ by pass. Check that the places you really plan to visit are on the list.",
+    },
+    memo: {
+      ko: "도시 패스 메모\n· 갈 명소가 포함됐는지\n· 사용 시작 방식(활성화)\n· 예약이 따로 필요한 명소\n· 하루 동선과 이동 시간",
+      en: "City pass memo\n- Are my sights included\n- How the pass activates\n- Sights needing a separate reservation\n- Daily route and travel time",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "wegotrip-tours",
+    partner: { ko: "위고트립", en: "WeGoTrip" },
+    category: "activity",
+    url: "https://wegotrip.com/",
+    title: { ko: "현지 가이드 오디오 투어와 셀프 코스", en: "Audio tours and self-guided walks" },
+    benefit: {
+      ko: "정해진 시간에 모이지 않고 자기 속도로 걷는 오디오 가이드 투어를 삽니다. 가이드 투어를 예약하기 어려운 짧은 일정에 맞습니다.",
+      en: "Buy self-paced audio walking tours instead of joining a fixed group, which suits short trips where a guided slot is hard to fit.",
+    },
+    terms: {
+      ko: "앱을 미리 설치하고 오프라인 저장을 해 두어야 합니다. 환불 규정은 상품마다 다릅니다.",
+      en: "Install the app and save the tour offline beforehand. Refund rules differ by product.",
+    },
+    memo: {
+      ko: "오디오 투어 메모\n· 앱 설치와 오프라인 저장\n· 이어폰과 보조배터리\n· 코스 시작 지점\n· 중간 화장실과 카페 위치",
+      en: "Audio tour memo\n- Install app and save offline\n- Earphones and power bank\n- Where the route starts\n- Toilets and cafes along the way",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "bikesbooking-bike",
+    partner: { ko: "바이크부킹", en: "BikesBooking" },
+    category: "activity",
+    url: "https://bikesbooking.com/",
+    title: { ko: "자전거·스쿠터·오토바이 대여 비교", en: "Bicycles, scooters and motorbike rentals" },
+    benefit: {
+      ko: "도시와 섬에서 자전거·스쿠터·오토바이를 빌리는 곳을 한 화면에서 비교합니다. 대중교통이 드문 지역을 하루 다닐 때 씁니다.",
+      en: "Compare rental shops for bicycles, scooters and motorbikes in cities and on islands, useful where public transport is thin.",
+    },
+    terms: {
+      ko: "오토바이는 국제 운전면허와 보험 조건을 확인해야 합니다. 헬멧 제공 여부와 보증금도 함께 보세요.",
+      en: "For motorbikes, check the international permit and insurance terms, along with helmet provision and the deposit.",
+    },
+    memo: {
+      ko: "대여 메모\n· 헬멧 제공 여부\n· 보증금과 여권 보관 요구\n· 반납 시간과 장소\n· 자전거 도로와 주차 규정",
+      en: "Rental memo\n- Helmets provided\n- Deposit and passport held\n- Return time and place\n- Cycle lanes and parking rules",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "drimsim-esim",
+    partner: { ko: "드림심", en: "DrimSIM" },
+    category: "esim",
+    url: "https://drimsim.com/",
+    title: { ko: "여러 나라를 도는 일정에 맞는 데이터 유심", en: "Data SIM for multi-country trips" },
+    benefit: {
+      ko: "여러 나라를 한 번에 쓰는 데이터 요금제를 파는 유심·eSIM 서비스입니다. 국경을 자주 넘는 유럽 일정에서 나라마다 유심을 바꾸지 않아도 됩니다.",
+      en: "A SIM and eSIM service with plans usable across several countries, so a Europe trip crossing borders needs no new SIM each time.",
+    },
+    terms: {
+      ko: "요금제마다 쓸 수 있는 나라와 기간이 정해져 있습니다. eSIM 지원 기기인지 결제 전에 확인하세요.",
+      en: "Each plan lists its countries and validity. Confirm your device supports eSIM before paying.",
+    },
+    memo: {
+      ko: "데이터 유심 메모\n· 방문 나라가 요금제에 포함되는지\n· 데이터 소진 후 충전 방법\n· 유심과 eSIM 중 선택\n· 설치 전 원래 유심 백업",
+      en: "Data SIM memo\n- Are all my countries covered\n- How to top up after the data runs out\n- Physical SIM or eSIM\n- Back up the original SIM first",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
+  {
+    id: "gigsky-esim",
+    partner: { ko: "기가스카이", en: "GigSky" },
+    category: "esim",
+    url: "https://www.gigsky.com/",
+    title: { ko: "크루즈·기내에서도 쓰는 eSIM 요금제", en: "eSIM plans that also cover cruises and flights" },
+    benefit: {
+      ko: "육지 데이터에 더해 크루즈 선내와 기내에서 쓰는 요금제를 함께 파는 eSIM 서비스입니다. 배와 비행기에서 인터넷이 필요할 때 확인해 보세요.",
+      en: "An eSIM service that sells cruise and in-flight data plans alongside land coverage, for trips where connectivity at sea or in the air matters.",
+    },
+    terms: {
+      ko: "크루즈·기내 요금제는 지원 항공사와 선사가 정해져 있습니다. 탑승 전에 지원 여부를 확인하세요.",
+      en: "Cruise and in-flight plans list the supported lines and airlines. Check coverage before boarding.",
+    },
+    memo: {
+      ko: "eSIM 메모\n· 지원 항공사·선사 확인\n· 육지와 선내 요금제 구분\n· 설치 시점\n· 데이터 잔량 확인 방법",
+      en: "eSIM memo\n- Supported airlines and cruise lines\n- Land versus onboard plans\n- When to install\n- How to check remaining data",
+    },
+    countries: ALL,
+    verifiedAt: "2026-12-12",
+  },
 ] as const;
 
 export const dealById = (id: string) => deals.find((deal) => deal.id === id);
@@ -593,7 +979,16 @@ export function dealsForCountry(code: string, limit = 6, preferred: readonly str
   return picked.slice(0, limit);
 }
 
-export const dealCategories: DealCategory[] = ["flight", "stay", "activity", "esim", "car"];
+export const dealCategories: DealCategory[] = [
+  "flight",
+  "stay",
+  "activity",
+  "esim",
+  "car",
+  "transfer",
+  "luggage",
+  "compensation",
+];
 
 /**
  * 복사 버튼이 클립보드에 넣는 문자열.

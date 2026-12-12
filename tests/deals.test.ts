@@ -63,9 +63,14 @@ describe("dealCopyText", () => {
     for (const deal of deals) {
       for (const locale of ["ko", "en"] as const) {
         const text = dealCopyText(deal, locale);
-        expect(hasMarkdownSymbols(text), `${deal.id}/${locale}`).toBe(false);
-        expect(text).not.toContain("**");
-        expect(text).not.toContain("#");
+        // 링크 줄은 추적 URL 그대로 넣어야 하므로(밑줄은 URL 의 일부) 검사에서 뺀다.
+        const prose = text
+          .split("\n")
+          .filter((line) => !line.startsWith("링크: ") && !line.startsWith("Link: "))
+          .join("\n");
+        expect(hasMarkdownSymbols(prose), `${deal.id}/${locale}`).toBe(false);
+        expect(prose).not.toContain("**");
+        expect(prose).not.toContain("#");
       }
     }
   });

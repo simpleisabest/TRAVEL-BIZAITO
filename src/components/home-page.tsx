@@ -1,6 +1,7 @@
 import { PageShell } from "@/components/page-shell";
 import { Hero } from "@/components/hero";
 import { PlanExperience } from "@/components/plan-experience";
+import { TravelToolkit } from "@/components/travel-toolkit";
 import {
   BlogFeed,
   CountryGrid,
@@ -92,6 +93,9 @@ export function HomePage({ locale, dict, month }: { locale: Locale; dict: Dictio
           <p className="mt-4 max-w-3xl text-[11.5px] leading-relaxed text-muted">{dict.deals.priceNote}</p>
         </div>
       </section>
+
+      {/* 여행 준비물 — 항공·eSIM·공항 픽업·렌터카·입장권·짐 보관·지연 보상 */}
+      <TravelToolkit locale={locale} dict={dict} />
 
       {/* 축제·캠핑 스트립 */}
       <section className="rule">

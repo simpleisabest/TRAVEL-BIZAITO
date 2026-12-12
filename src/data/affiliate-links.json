@@ -1,10 +1,22 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-12T09:00:37.929Z",
+  "generatedAt": "2026-12-12T09:46:37.051Z",
   "source": "travelpayouts",
   "links": {
     "airalo-esim": "https://tp.media/r?campaign_id=541&marker=820906&p=8310&sub_id=airalo-esim&trs=615785&u=https%3A%2F%2Fwww.airalo.com%2F",
+    "airhelp-compensation": "https://tp.media/r?campaign_id=120&marker=820906&p=9139&sub_id=airhelp-compensation&trs=615785&u=https%3A%2F%2Fwww.airhelp.com%2F",
     "aviasales-flight": "https://tp.media/r?campaign_id=100&marker=820906&p=4114&sub_id=aviasales-flight&trs=615785&u=https%3A%2F%2Fwww.aviasales.com%2F",
+    "bikesbooking-bike": "https://tp.media/r?campaign_id=57&marker=820906&p=1767&sub_id=bikesbooking-bike&trs=615785&u=https%3A%2F%2Fbikesbooking.com%2F",
+    "compensair-compensation": "https://tp.media/r?campaign_id=86&marker=820906&p=4129&sub_id=compensair-compensation&trs=615785&u=https%3A%2F%2Fwww.compensair.com%2F",
+    "drimsim-esim": "https://tp.media/r?campaign_id=102&marker=820906&p=2762&sub_id=drimsim-esim&trs=615785&u=https%3A%2F%2Fdrimsim.com%2F",
+    "economybookings-car": "https://tp.media/r?campaign_id=10&marker=820906&p=2018&sub_id=economybookings-car&trs=615785&u=https%3A%2F%2Fwww.economybookings.com%2F",
+    "gettransfer-car": "https://tp.media/r?campaign_id=147&marker=820906&p=4439&sub_id=gettransfer-car&trs=615785&u=https%3A%2F%2Fgettransfer.com%2F",
+    "gigsky-esim": "https://tp.media/r?campaign_id=636&marker=820906&p=-1&sub_id=gigsky-esim&trs=615785&u=https%3A%2F%2Fwww.gigsky.com%2F",
+    "gocity-passes": "https://tp.media/r?campaign_id=62&marker=820906&p=1942&sub_id=gocity-passes&trs=615785&u=https%3A%2F%2Fgocity.com%2F",
+    "intuitravel-activities": "https://tp.media/r?campaign_id=22&marker=820906&p=657&sub_id=intuitravel-activities&trs=615785&u=https%3A%2F%2Fintui.travel%2F",
+    "kiwi-flight": "https://tp.media/r?campaign_id=111&marker=820906&p=4136&sub_id=kiwi-flight&trs=615785&u=https%3A%2F%2Fwww.kiwi.com%2F",
+    "kiwitaxi-transfer": "https://tp.media/r?campaign_id=1&marker=820906&p=647&sub_id=kiwitaxi-transfer&trs=615785&u=https%3A%2F%2Fwww.kiwitaxi.com%2F",
+    "kkday-activities": "https://tp.media/r?campaign_id=633&marker=820906&p=9074&sub_id=kkday-activities&trs=615785&u=https%3A%2F%2Fwww.kkday.com%2F",
     "klook-australia": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-australia&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
     "klook-europe": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-europe&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
     "klook-japan": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-japan&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
@@ -13,7 +25,13 @@
     "klook-thailand": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-thailand&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
     "klook-usa": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-usa&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
     "klook-vietnam": "https://tp.media/r?campaign_id=137&marker=820906&p=4110&sub_id=klook-vietnam&trs=615785&u=https%3A%2F%2Fwww.klook.com%2Fko%2F",
+    "localrent-car": "https://tp.media/r?campaign_id=87&marker=820906&p=2043&sub_id=localrent-car&trs=615785&u=https%3A%2F%2Flocalrent.com%2F",
+    "qeeq-car": "https://tp.media/r?campaign_id=172&marker=820906&p=4845&sub_id=qeeq-car&trs=615785&u=https%3A%2F%2Fwww.qeeq.com%2F",
+    "radicalstorage-luggage": "https://tp.media/r?campaign_id=209&marker=820906&p=5867&sub_id=radicalstorage-luggage&trs=615785&u=https%3A%2F%2Fradicalstorage.com%2F",
     "saily-esim": "https://tp.media/r?campaign_id=629&marker=820906&p=8979&sub_id=saily-esim&trs=615785&u=https%3A%2F%2Fsaily.com%2F",
+    "tiqets-activities": "https://tp.media/r?campaign_id=89&marker=820906&p=2074&sub_id=tiqets-activities&trs=615785&u=https%3A%2F%2Fwww.tiqets.com%2F",
+    "wegotrip-tours": "https://tp.media/r?campaign_id=150&marker=820906&p=4487&sub_id=wegotrip-tours&trs=615785&u=https%3A%2F%2Fwegotrip.com%2F",
+    "welcomepickups-transfer": "https://tp.media/r?campaign_id=627&marker=820906&p=8919&sub_id=welcomepickups-transfer&trs=615785&u=https%3A%2F%2Fwww.welcomepickups.com%2F",
     "yesim-esim": "https://tp.media/r?campaign_id=224&marker=820906&p=5998&sub_id=yesim-esim&trs=615785&u=https%3A%2F%2Fyesim.app%2F"
   }
 }

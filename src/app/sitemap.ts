@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 import { countries } from "@/data/countries";
 import { posts } from "@/data/posts";
 import { locales } from "@/i18n";
-import { categoriesWithData, detailItems, provinces, radar, spotPath } from "@/lib/radar";
+import { categoriesWithData, categoriesWithPlaced, detailItems, provinces, radar, spotPath } from "@/lib/radar";
 
 export const dynamic = "force-static";
 
@@ -66,15 +66,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
   }
-  for (const category of radar.categories) {
-    if ((radar.stats.byCategory[category.code] ?? 0) > 0) {
-      entries.push({
-        url: `${site.url}/ko/theme/${category.code}/`,
-        lastModified: radarUpdated,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      });
-    }
+  for (const category of categoriesWithPlaced()) {
+    entries.push({
+      url: `${site.url}/ko/theme/${category.code}/`,
+      lastModified: radarUpdated,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    });
   }
   for (const item of detailItems) {
     entries.push({

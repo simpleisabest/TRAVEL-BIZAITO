@@ -113,10 +113,31 @@ export function countOf(provinceCode: string, categoryCode: RadarCategory): numb
 }
 
 export function categoriesWithData(provinceCode: string): { code: RadarCategory; ko: string; noun: string; count: number }[] {
+  // 지역×분류 페이지와 목록은 좌표가 있는 항목으로만 만든다. 좌표가 없는 항목(공연)까지 세면
+  // 칩에는 숫자가 뜨는데 들어가면 404 가 되는 빈 페이지가 생긴다.
   return categories
-    .map((category) => ({ ...category, count: countOf(provinceCode, category.code) }))
+    .map((category) => ({ ...category, count: itemsOf(provinceCode, category.code).length }))
     .filter((category) => category.count > 0);
 }
+
+/** 좌표 없이도 보여 줄 수 있는 분류(공연)를 뺀, 테마 페이지가 실제로 열리는 분류. */
+export function categoriesWithPlaced(): { code: RadarCategory; ko: string; noun: string; count: number }[] {
+  return categories
+    .map((category) => ({ ...category, count: itemsOfCategory(category.code).length }))
+    .filter((category) => category.count > 0);
+}
+
+/**
+ * 공연(KOPIS)은 공연장 좌표를 API가 주지 않아 지도·좌표 목록에 넣을 수 없다.
+ * 대신 이름·공연장·기간·장르로 보여 주고, 좌표 대신 KOPIS 원문 링크를 단다.
+ */
+export const performanceItems: RadarItem[] = items
+  .filter((item) => item.category === "performance")
+  .sort((a, b) => {
+    const endA = a.period?.split("~").at(-1)?.trim() ?? "";
+    const endB = b.period?.split("~").at(-1)?.trim() ?? "";
+    return endA.localeCompare(endB) || a.name.localeCompare(b.name, "ko");
+  });
 
 /**
  * 상세 페이지를 여는 항목.

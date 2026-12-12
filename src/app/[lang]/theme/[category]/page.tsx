@@ -7,6 +7,7 @@ import { site } from "@/config/site";
 import { getDict, isLocale, locales } from "@/i18n";
 import {
   categories,
+  categoriesWithPlaced,
   categoryByCode,
   formatDate,
   itemsOfCategory,
@@ -21,9 +22,8 @@ export function generateStaticParams() {
   return locales
     .filter((lang) => lang === "ko")
     .flatMap((lang) =>
-      categories
-        .filter((category) => (radar.stats.byCategory[category.code] ?? 0) > 0)
-        .map((category) => ({ lang, category: category.code })),
+      // 좌표가 있는 항목이 있는 분류만 연다. 0건 분류로 주소를 열면 404 껍데기 페이지가 배포된다.
+      categoriesWithPlaced().map((category) => ({ lang, category: category.code })),
     );
 }
 
@@ -135,8 +135,8 @@ export default async function ThemePage({
         <section className="mt-8">
           <h2 className="text-[15px] font-bold text-ink">다른 테마</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            {categories
-              .filter((entry) => entry.code !== category.code && (radar.stats.byCategory[entry.code] ?? 0) > 0)
+            {categoriesWithPlaced()
+              .filter((entry) => entry.code !== category.code)
               .map((entry) => (
                 <Link
                   key={entry.code}

@@ -13,8 +13,9 @@ import {
 import { site } from "@/config/site";
 import { getDict, isLocale, locales } from "@/i18n";
 import {
-  categories,
+  categoriesWithPlaced,
   formatDate,
+  performanceItems,
   placeableCount,
   provinces,
   radar,
@@ -129,22 +130,50 @@ export default async function RadarHubPage({ params }: { params: Promise<{ lang:
         <section className="mt-12">
           <h2 className="text-[19px] font-bold text-ink">테마로 보기</h2>
           <div className="mt-4 flex flex-wrap gap-2">
-            {categories
-              .filter((category) => (radar.stats.byCategory[category.code] ?? 0) > 0)
-              .map((category) => (
-                <Link
-                  key={category.code}
-                  href={`/ko/theme/${category.code}/`}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[13px] font-semibold text-ink transition hover:border-gold hover:text-gold"
-                >
-                  {category.ko}
-                  <span className="text-[11.5px] font-normal text-muted">
-                    {(radar.stats.byCategory[category.code] ?? 0).toLocaleString("ko-KR")}
-                  </span>
-                </Link>
-              ))}
+            {categoriesWithPlaced().map((category) => (
+              <Link
+                key={category.code}
+                href={`/ko/theme/${category.code}/`}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[13px] font-semibold text-ink transition hover:border-gold hover:text-gold"
+              >
+                {category.ko}
+                <span className="text-[11.5px] font-normal text-muted">
+                  {category.count.toLocaleString("ko-KR")}
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
+
+        {performanceItems.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-[19px] font-bold text-ink">곧 열리는 공연</h2>
+            <p className="mt-1.5 max-w-3xl text-[13px] leading-relaxed text-muted">
+              공연예술통합전산망(KOPIS)에서 오늘부터 30일 안에 열리는 공연 {performanceItems.length.toLocaleString("ko-KR")}건을 받아 왔습니다.
+              공연장 좌표는 제공되지 않아 지도 대신 공연장·기간·장르로 적고, 자세한 내용은 KOPIS 원문으로 연결합니다.
+            </p>
+            <ul className="mt-5 divide-y divide-line/70 border-y border-line">
+              {performanceItems.slice(0, 15).map((item) => (
+                <li key={item.id} className="flex flex-col gap-1 py-3 md:flex-row md:items-baseline md:justify-between md:gap-6">
+                  <div className="min-w-0">
+                    <a
+                      href={item.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[14px] font-semibold text-ink hover:text-gold"
+                    >
+                      {item.name}
+                    </a>
+                    <p className="mt-0.5 truncate text-[12.5px] text-muted">
+                      {[item.venue, item.genre].filter(Boolean).join(" · ")}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-[12px] tabular-nums text-muted">{item.period}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-12">
           <h2 className="text-[19px] font-bold text-ink">수집 출처와 상태</h2>

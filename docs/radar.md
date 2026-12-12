@@ -13,17 +13,22 @@
         /ko/radar/ · /ko/radar/{시도}/ · /ko/radar/{시도}/{분류}/ · /ko/theme/{분류}/ · /ko/spot/{ID}/
 ```
 
-매일 06:30(KST) GitHub Actions(`.github/workflows/travel-radar.yml`)가 수집기를 돌리고, 바뀐 스냅샷을 커밋한다.
-커밋이 올라가면 Cloudflare Pages 가 그대로 다시 빌드한다.
+매일 06:30(KST) 수집기가 돌아 스냅샷을 새로 만들고, `next build` 로 `out/` 을 만든 뒤 Cloudflare Pages(`travel-bizaito`)에 바로 올린다.
+실행 경로는 두 가지다.
+
+- 워크스페이스 예약 작업 `scheduled-actions/travel-radar-daily` (현재 쓰는 경로)
+- GitHub Actions `.github/workflows/travel-radar.yml` (저장소 `simpleisabest/TRAVEL-BIZAITO`, 수집·커밋·빌드·배포까지 같은 순서)
+  — 2026-12-12 기준 이 계정의 **private 저장소에서는 Actions 작업이 시작되지 않는다**(0 step 즉시 실패, 실행 분 부족).
+  저장소를 공개로 전환하거나 Actions 분을 확보하면 워크플로만으로 돌릴 수 있다.
 
 ## 2. 수집 출처
 
 | 출처 | 라이선스 | 인증키 | 지금 상태 |
 | --- | --- | --- | --- |
-| 위키데이터 (Wikimedia) | CC0 | 불필요 | **매일 수집 중** |
+| 위키데이터 (Wikimedia) | CC0 | 불필요 | **매일 수집 중** (4,541건) |
+| KOPIS 공연예술통합전산망 | 공공데이터포털(출처 표시) | `KOPIS_SERVICE_KEY` | **수집 중** (2026-12-12 인증키 발급, 600건) |
 | 한국관광공사 TourAPI 4.0 | 공공데이터포털(출처 표시) | `TOURAPI_SERVICE_KEY` | 인증키 대기 |
 | 고캠핑 캠핑장 정보 | 공공데이터포털(출처 표시) | `GOCAMPING_SERVICE_KEY` | 인증키 대기 |
-| KOPIS 공연예술통합전산망 | 공공데이터포털(출처 표시) | `KOPIS_SERVICE_KEY` | 인증키 대기 |
 
 키가 없는 출처는 **요청 자체를 보내지 않고** 스냅샷에 `key_missing` 으로 남는다. 화면에도 &lsquo;인증키 대기&rsquo;로
 표시되며, 0건을 정상 수집처럼 꾸미지 않는다.
@@ -33,12 +38,14 @@
 1. [data.go.kr](https://www.data.go.kr) 로그인 → 아래 데이터를 **활용신청**(개발계정은 자동승인).
    - 국문 관광정보 서비스(GW): https://www.data.go.kr/data/15101578/openapi.do
    - 고캠핑 정보 조회서비스(GW): https://www.data.go.kr/data/15101933/openapi.do
-   - KOPIS: https://www.kopis.or.kr (공개 API 신청)
-2. 발급된 **일반 인증키(Encoding)** 를 GitHub 저장소 → Settings → Secrets and variables → Actions 에
-   `TOURAPI_SERVICE_KEY` · `GOCAMPING_SERVICE_KEY` · `KOPIS_SERVICE_KEY` 로 등록한다.
-3. 다음 정기 실행부터 자동으로 켜진다. 바로 확인하려면 Actions 에서 `travel-db-radar` 를 수동 실행한다.
+2. KOPIS 는 로그인 없이 https://www.kopis.or.kr/por/cs/openapi/openApiUseSend.do 에서 신청하면
+   입력한 이메일로 **인증키가 바로 발급**된다(2026-12-12 발급분은 vault `KOPIS_SERVICE_KEY` 에만 저장).
+3. 발급된 **일반 인증키(Encoding)** 는 커밋하지 않고 vault named secret 으로만 보관한다.
+   수집기·배포를 돌리는 실행 환경에 같은 이름의 환경변수로 넣으면 켜진다.
 
 로컬에서 시험할 때는 같은 이름의 환경변수를 주면 된다.
+
+이 워크스페이스에는 시스템 node 가 없어서 `/workspace/.runtime/node-v22.14.0-linux-x64/bin` 을 PATH 에 넣어 쓴다.
 
 ```bash
 TOURAPI_SERVICE_KEY=... node scripts/radar/collect.mjs --only=tourapi

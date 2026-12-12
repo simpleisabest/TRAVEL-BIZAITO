@@ -94,5 +94,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
     alternates: { languages: { fr: `${site.url}/fr/`, ko: `${site.url}/ko/`, en: `${site.url}/en/` } },
   });
+  // Éditions allemande, espagnole et japonaise : calculateur écrit dans chaque langue.
+  for (const code of ["de", "es", "ja"] as const) {
+    entries.push({
+      url: `${site.url}/${code}/`,
+      lastModified: new Date("2026-12-13T00:00:00+09:00"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: { languages: { [code]: `${site.url}/${code}/`, fr: `${site.url}/fr/`, en: `${site.url}/en/` } },
+    });
+  }
   return entries;
 }

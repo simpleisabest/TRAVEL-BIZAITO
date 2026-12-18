@@ -2,6 +2,15 @@ import type { CountryCode } from "@/data/countries";
 import type { Localized } from "@/i18n";
 import { posts1212 } from "./posts-1212";
 import { posts1213 } from "./posts-1213";
+import { posts1214 } from "./posts-1214";
+import { postsToast1216 } from "./posts-1216-toast";
+import { posts1217 } from "./posts-1217";
+import { posts1217b } from "./posts-1217-b";
+import { posts1218 } from "./posts-1218";
+import { posts1219 } from "./posts-1219";
+import { applyPostUpgrade } from "./upgrade-2026-12";
+import { applyPostUpgrade2 } from "./upgrade-2026-12-p2";
+import { applyPostUpgrade3 } from "./upgrade-2026-12-p3";
 
 export type PostSection = {
   heading: string;
@@ -23,7 +32,7 @@ export type Post = {
   relatedDeals: string[];
 };
 
-export const posts: readonly Post[] = [
+const BASE_POSTS: readonly Post[] = [
   {
     slug: "winter-trip-december",
     category: { ko: "여행지", en: "Destinations" },
@@ -462,7 +471,15 @@ export const posts: readonly Post[] = [
   },
   ...posts1212,
   ...posts1213,
-] as const;
+  ...posts1214,
+  ...postsToast1216,
+  ...posts1217,
+  ...posts1217b,
+  ...posts1218,
+  ...posts1219,
+];
+
+export const posts: readonly Post[] = applyPostUpgrade3(applyPostUpgrade2(applyPostUpgrade(BASE_POSTS)));
 
 export const postBySlug = (slug: string) => posts.find((post) => post.slug === slug);
 export const postSlugs = posts.map((post) => post.slug);

@@ -150,12 +150,19 @@ body {
   }
 
   .btn-gold {
-    background: var(--gold);
+    /* 흰 글자와 4.5:1 이상 나오게 금색을 한 단계 눌러 쓴다(2026-12-15 CTA 대비 점검). */
+    background: color-mix(in srgb, var(--gold) 88%, #14181d);
     color: #fffdf7;
   }
 
   .btn-gold:hover {
-    background: color-mix(in srgb, var(--gold) 86%, black);
+    background: color-mix(in srgb, var(--gold) 78%, #14181d);
+  }
+
+  [data-theme="dark"] .btn-gold {
+    /* 다크에서는 금색이 밝아지므로 글자를 어둡게 뒤집는다. */
+    background: var(--gold);
+    color: #14181d;
   }
 
   .btn-ink {

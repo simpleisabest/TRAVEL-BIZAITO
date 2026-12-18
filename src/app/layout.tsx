@@ -97,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko" data-theme="light" suppressHydrationWarning>
       <head>
+        <script async src="https://stats.bizaito.com/t.js" data-site="travel" />
         <ThemeScript />
         <TravelpayoutsDrive />
         <link rel="alternate" type="application/rss+xml" title={`${site.name} 블로그`} href="/rss.xml" />
@@ -108,6 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh bg-paper text-ink antialiased">
         {children}
         <PwaRegister />
+        <script src="https://autoaction.site/dolphiny.js" data-site="travel.bizaito.com" data-theme="auto" defer />
       </body>
     </html>
   );

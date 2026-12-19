@@ -19,7 +19,7 @@ function walk(dir, files = []) {
 }
 
 let changed = 0;
-for (const lang of ["en", "fr"]) {
+for (const lang of ["en", "fr", "de", "es", "ja"]) {
   const root = join(OUT, lang);
   let files = [];
   try {

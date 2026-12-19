@@ -4,12 +4,14 @@ import { countries } from "@/data/countries";
 import { posts } from "@/data/posts";
 import { locales } from "@/i18n";
 import { categoriesWithData, categoriesWithPlaced, detailItems, provinces, radar, spotPath } from "@/lib/radar";
+import { jp } from "@/lib/japan";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-12-08T09:00:00+09:00");
   const radarUpdated = new Date(radar.generatedAt);
+  const jpUpdated = new Date(jp.generatedAt);
   const entries: MetadataRoute.Sitemap = [];
 
   const localized = ["", "guides/", "deals/", "events/"];
@@ -28,11 +30,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const country of countries) {
       entries.push({
         url: `${site.url}/${lang}/${country.code}/`,
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: 0.7,
+        lastModified: country.code === "jp" ? jpUpdated : now,
+        changeFrequency: country.code === "jp" ? "daily" : "monthly",
+        priority: country.code === "jp" ? 0.9 : 0.7,
         alternates: {
           languages: Object.fromEntries(locales.map((code) => [code, `${site.url}/${code}/${country.code}/`])),
+        },
+      });
+    }
+    // 🇯🇵 일본 5종 그물망 도구 — 실제로 연 주소만 넣는다.
+    for (const sub of ["budget/", "check/", "compare/", "checklist/", "guide/"]) {
+      entries.push({
+        url: `${site.url}/${lang}/jp/${sub}`,
+        lastModified: jpUpdated,
+        changeFrequency: "weekly",
+        priority: 0.8,
+        alternates: {
+          languages: Object.fromEntries(locales.map((code) => [code, `${site.url}/${code}/jp/${sub}`])),
         },
       });
     }
@@ -94,5 +108,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
     alternates: { languages: { fr: `${site.url}/fr/`, ko: `${site.url}/ko/`, en: `${site.url}/en/` } },
   });
+  // Éditions allemande, espagnole et japonaise : calculateur écrit dans chaque langue.
+  for (const code of ["de", "es", "ja"] as const) {
+    entries.push({
+      url: `${site.url}/${code}/`,
+      lastModified: new Date("2026-12-13T00:00:00+09:00"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: { languages: { [code]: `${site.url}/${code}/`, fr: `${site.url}/fr/`, en: `${site.url}/en/` } },
+    });
+  }
   return entries;
 }

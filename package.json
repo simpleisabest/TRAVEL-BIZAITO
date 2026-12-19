@@ -16,6 +16,7 @@
     "assets": "python3 scripts/build-brand-assets.py",
     "photos": "python3 scripts/fetch-photos-exact.py && python3 scripts/optimize-photos.py",
     "radar": "node scripts/radar/collect.mjs",
+    "radar:jp": "node scripts/travel-global/collect-jp.mjs",
     "affiliate:links": "node scripts/affiliate/build-links.mjs",
     "affiliate:set": "node scripts/affiliate/build-links.mjs --set",
     "radar:dry": "node scripts/radar/collect.mjs --dry",

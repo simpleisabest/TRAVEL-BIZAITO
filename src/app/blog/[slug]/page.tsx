@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { CopyButton } from "@/components/copy-button";
+import { BlogCtaCard } from "@/components/blog-cta-card";
+import { travelCtaFor, travelMidSectionIndex } from "@/data/post-cta";
 import { postBySlug, postSlugs, posts } from "@/data/posts";
 import { countries, getCountry } from "@/data/countries";
 import { dealById, dealCopyText } from "@/data/deals";
@@ -13,6 +15,26 @@ import { formatDate } from "@/lib/format";
 import { dealUrl } from "@/lib/affiliate";
 
 export const dynamicParams = false;
+
+/** 본문 안의 주소를 누를 수 있는 링크로 만든다(주소가 없는 글은 출력이 같다). */
+function withLinks(text: string) {
+  const parts = text.split(/(https?:\/\/[^\s]+)/g);
+  return parts.map((part, index) =>
+    /^https?:\/\//.test(part) ? (
+      <a
+        key={index}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-extrabold underline decoration-gold underline-offset-4"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
 
 export function generateStaticParams() {
   return postSlugs.map((slug) => ({ slug }));
@@ -50,6 +72,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const relatedDeals = post.relatedDeals.map((id) => dealById(id)).filter(Boolean);
   const nextPosts = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
   const bodyImages = post.images.slice(1);
+  /** 글마다 다른 2단 CTA — 본문 45% 지점과 글 끝(2026-12-15 2단계). */
+  const ctaSpec = travelCtaFor(post.slug, post.title.ko, post.deck.ko);
+  const midSection = travelMidSectionIndex(post.sections);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -96,7 +121,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <h2 className="text-[21px] font-extrabold tracking-[-0.02em]">{section.heading}</h2>
                   {section.paragraphs.map((paragraph, i) => (
                     <p key={i} className="mt-3">
-                      {paragraph}
+                      {withLinks(paragraph)}
                     </p>
                   ))}
                   {section.list && (
@@ -113,6 +138,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={bodyImages[index]} alt={`${post.title.ko} — 사진 ${index + 2}`} loading="lazy" decoding="async" />
                     </div>
+                  )}
+                  {index === midSection && (
+                    <BlogCtaCard slug={post.slug} title={post.title.ko} position="mid" spec={ctaSpec} />
                   )}
                 </section>
               ))}
@@ -151,6 +179,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <p className="mt-2 text-[11px] leading-relaxed text-muted">{site.affiliateNote.ko}</p>
               </section>
             )}
+
+            <BlogCtaCard slug={post.slug} title={post.title.ko} position="end" spec={ctaSpec} />
           </div>
 
           <aside className="md:sticky md:top-24 md:self-start">

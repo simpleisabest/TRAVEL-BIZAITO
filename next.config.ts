@@ -18,7 +18,13 @@ const nextConfig: NextConfig = {
     cpus: Number(process.env.NEXT_BUILD_CPUS ?? 4),
     // 4GB 이하 머신·CI 에서 콜드 빌드가 OOM 으로 죽는 것을 막는다(출력은 동일, 빌드만 느려짐).
     webpackMemoryOptimizations: process.env.NEXT_LOW_MEM === "1",
+    // 2GB RLIMIT_DATA 컨테이너·저메모리 빌드: 웹팩 워커 프로세스를 따로 띄우지 않고 본체에서 컴파일하고,
+    // 정적 생성 동시성도 1로 낮춰 메모리 피크를 줄인다(2026-12-19, NEXT_LOW_MEM=1 일 때만).
+    ...(process.env.NEXT_LOW_MEM === "1"
+      ? { webpackBuildWorker: false, staticGenerationMaxConcurrency: 1 }
+      : {}),
   },
+  ...(process.env.NEXT_TURBO === "1" ? { turbopack: { root: "/workspace" } } : {}),
   env: {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || "https://travel.bizaito.com",
   },

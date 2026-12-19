@@ -16,8 +16,14 @@ import { LINE_COLORS } from "@/lib/colors";
 
 export const dynamicParams = false;
 
+/**
+ * 일본(jp)은 `/{lang}/jp/` 전용 허브(오픈데이터 레이더 + 5종 도구)가 따로 있어
+ * 이 동적 라우트에서는 제외한다(같은 정적 경로가 두 번 생성되지 않도록).
+ */
 export function generateStaticParams() {
-  return locales.flatMap((lang) => countries.map((country) => ({ lang, country: country.code })));
+  return locales.flatMap((lang) =>
+    countries.filter((country) => country.code !== "jp").map((country) => ({ lang, country: country.code })),
+  );
 }
 
 export async function generateMetadata({
@@ -51,7 +57,7 @@ export async function generateMetadata({
 
 export default async function CountryPage({ params }: { params: Promise<{ lang: string; country: string }> }) {
   const { lang, country: code } = await params;
-  if (!isLocale(lang) || !isCountryCode(code)) notFound();
+  if (!isLocale(lang) || !isCountryCode(code) || code === "jp") notFound();
   const locale = lang as Locale;
   const dict = getDict(locale);
   const country = getCountry(code);

@@ -208,7 +208,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // 🏘️ 고밀집 핫플 1차 (/markets/ · /hotspots/ · /venues/) — 한국어 전체 가이드 + 영어 기본 틀
+  // 🏘️ 고밀집 핫플 1·2차 (/markets/ · /hotspots/ · /venues/ · /hubs/ · /parks/ · /campus/) — 한국어 전체 가이드 + 영어 기본 틀
   const hotspotsUpdated = new Date(HOTSPOT_UPDATED_ISO);
   for (const hub of Object.values(placeHubs)) {
     entries.push({

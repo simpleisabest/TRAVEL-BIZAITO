@@ -69,6 +69,24 @@ export default async function EventsPage({ params }: { params: Promise<{ lang: s
           >
             {lang === "ko" ? "전국 콘서트장·경기장·공연장 12곳 가이드 보기 →" : "Korea arenas, stadiums & theaters — 12 venues →"}
           </Link>
+          <Link
+            href={lang === "ko" ? "/hubs/" : "/en/hubs/"}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:border-gold hover:text-gold"
+          >
+            {lang === "ko" ? "전국 KTX역·공항·터미널·크루즈 12곳 가이드 보기 →" : "Korea transport hubs guide — 12 stations, airports & terminals →"}
+          </Link>
+          <Link
+            href={lang === "ko" ? "/parks/" : "/en/parks/"}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:border-gold hover:text-gold"
+          >
+            {lang === "ko" ? "전국 국립공원·해수욕장·스키장 12곳 가이드 보기 →" : "Korea national parks, beaches & ski resorts — 12 places →"}
+          </Link>
+          <Link
+            href={lang === "ko" ? "/campus/" : "/en/campus/"}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:border-gold hover:text-gold"
+          >
+            {lang === "ko" ? "전국 대형 종합병원·대학 캠퍼스 12곳 가이드 보기 →" : "Korea major hospitals & university campuses — 12 places →"}
+          </Link>
         </div>
         <EventsExplorer locale={lang} dict={dict} festivals={festivals} campsites={campsites} trails={trails} />
       </div>

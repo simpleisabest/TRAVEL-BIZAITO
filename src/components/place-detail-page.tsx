@@ -3,8 +3,29 @@ import { PageShell } from "@/components/page-shell";
 import { PlaceGuideView } from "@/components/place-guide-view";
 import { site } from "@/config/site";
 import { guideFor, hubFor } from "@/data/place-categories";
-import type { PlaceCategory } from "@/data/place-guide";
+import type { PlaceCategory, PlaceGuide } from "@/data/place-guide";
 import { getDict } from "@/i18n";
+
+/** 카테고리·유형에 맞는 schema.org 타입 */
+function placeSchemaType(category: PlaceCategory, guide: PlaceGuide): string {
+  if (category === "venues") return "EventVenue";
+  if (category === "hubs") {
+    if (guide.typeGroup === "공항") return "Airport";
+    if (guide.typeGroup === "철도역") return "TrainStation";
+    if (guide.typeGroup === "버스터미널") return "BusStation";
+    return "FerryTerminal";
+  }
+  if (category === "parks") {
+    if (guide.typeGroup === "국립공원") return "Park";
+    if (guide.typeGroup === "스키장") return "SkiResort";
+    return "TouristAttraction";
+  }
+  if (category === "campus") {
+    if (guide.typeGroup === "종합병원") return "MedicalOrganization";
+    return "CollegeOrUniversity";
+  }
+  return "TouristAttraction";
+}
 
 /** /markets/[slug]/ · /hotspots/[slug]/ · /venues/[slug]/ 공통 상세 페이지 뼈대 */
 export function PlaceDetailPage({
@@ -21,7 +42,7 @@ export function PlaceDetailPage({
   const dict = getDict(locale);
   const hub = hubFor(category);
   const url = `${site.url}/${locale === "ko" ? category : `en/${category}`}/${guide.slug}/`;
-  const placeType = category === "venues" ? "EventVenue" : "TouristAttraction";
+  const placeType = placeSchemaType(category, guide);
 
   const placeLd = {
     "@context": "https://schema.org",

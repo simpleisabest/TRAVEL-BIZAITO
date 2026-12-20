@@ -6,6 +6,12 @@ import { jpFieldPrompts, jpMomoseeUrl } from "@/data/japan";
 type DolphinyApi = { ask?: (text: string) => void; open?: () => void };
 
 /**
+ * 2026-12-20 대표님 긴급 지시 — 2027-01-01 00:00 공개 전까지 돌피니 현장 비서(안내봇) 비노출.
+ * 2027-01-01 00:00 정시에 이 값만 true로 바꾸면 그대로 다시 켜진다.
+ */
+const SHOW_DOLPHINY_FIELD_ASSIST = false;
+
+/**
  * 돌피니 현장 비서 + 모모씨 일정표 연결 버튼.
  * - 돌피니 위젯은 루트 레이아웃에서 `autoaction.site/dolphiny.js` 로 이미 불러온다.
  *   버튼을 누르면 위젯을 열고 일본 여행 질문을 바로 보낸다. 위젯이 없으면 새 창으로 연다.
@@ -28,6 +34,9 @@ export function JpFieldAssist({ locale }: { locale: "ko" | "en" }) {
     }
     window.open("https://chatdolpini.com/", "_blank", "noopener,noreferrer");
   }, [locale]);
+
+  // 2027-01-01 00:00 공개 전까지 돌피니 현장 비서 섹션 비노출 (SHOW_DOLPHINY_FIELD_ASSIST = true 로 바꾸면 즉시 복구)
+  if (!SHOW_DOLPHINY_FIELD_ASSIST) return null;
 
   return (
     <section id="field-assist" aria-labelledby="jp-field-assist-heading" className="panel mt-8 p-4 md:p-5">

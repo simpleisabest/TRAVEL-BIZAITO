@@ -2,6 +2,12 @@
 
 import { useCallback } from "react";
 
+/**
+ * 2026-12-20 대표님 긴급 지시 — 2027-01-01 00:00 공개 전까지 돌피니 안내봇·호출하기 버튼 비노출.
+ * 2027-01-01 00:00 정시에 이 값만 true로 바꾸면 버튼이 그대로 다시 켜진다.
+ */
+export const SHOW_DOLPHINY_BUTTON = false;
+
 type DolpinyCallButtonProps = {
   /** 버튼 앞에 붙는 사이트 이름 (예: 비자이토 트립 → "비자이토 트립 안내봇 돌피니 호출하기") */
   siteName: string;
@@ -31,6 +37,9 @@ export function DolpinyCallButton({ siteName, className }: DolpinyCallButtonProp
       }
     }, 250);
   }, []);
+
+  // 2027-01-01 00:00 공개 전까지 버튼 비노출 (SHOW_DOLPHINY_BUTTON = true 로 바꾸면 즉시 복구)
+  if (!SHOW_DOLPHINY_BUTTON) return null;
 
   return (
     <button

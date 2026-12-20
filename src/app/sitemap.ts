@@ -5,6 +5,7 @@ import { posts } from "@/data/posts";
 import { locales } from "@/i18n";
 import { categoriesWithData, categoriesWithPlaced, detailItems, provinces, radar, spotPath } from "@/lib/radar";
 import { jp } from "@/lib/japan";
+import { festivalGuides } from "@/data/festival-guides";
 
 export const dynamic = "force-static";
 
@@ -118,5 +119,48 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { [code]: `${site.url}/${code}/`, fr: `${site.url}/fr/`, en: `${site.url}/en/` } },
     });
   }
+  // 🎪 전국 대표 축제 가이드 (/festivals/ · /en/festivals/) — 한국어 전체 가이드 + 영어 기본 틀
+  const festivalsUpdated = new Date("2026-12-21T09:00:00+09:00");
+  entries.push({
+    url: `${site.url}/festivals/`,
+    lastModified: festivalsUpdated,
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: { languages: { ko: `${site.url}/festivals/`, en: `${site.url}/en/festivals/` } },
+  });
+  entries.push({
+    url: `${site.url}/en/festivals/`,
+    lastModified: festivalsUpdated,
+    changeFrequency: "weekly",
+    priority: 0.7,
+    alternates: { languages: { ko: `${site.url}/festivals/`, en: `${site.url}/en/festivals/` } },
+  });
+  for (const festival of festivalGuides) {
+    entries.push({
+      url: `${site.url}/festivals/${festival.slug}/`,
+      lastModified: festivalsUpdated,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          ko: `${site.url}/festivals/${festival.slug}/`,
+          en: `${site.url}/en/festivals/${festival.slug}/`,
+        },
+      },
+    });
+    entries.push({
+      url: `${site.url}/en/festivals/${festival.slug}/`,
+      lastModified: festivalsUpdated,
+      changeFrequency: "monthly",
+      priority: 0.5,
+      alternates: {
+        languages: {
+          ko: `${site.url}/festivals/${festival.slug}/`,
+          en: `${site.url}/en/festivals/${festival.slug}/`,
+        },
+      },
+    });
+  }
+
   return entries;
 }

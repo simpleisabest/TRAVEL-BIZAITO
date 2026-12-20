@@ -5,6 +5,12 @@ import { ThemeScript } from "@/components/theme-script";
 import { TravelpayoutsDrive } from "@/components/travelpayouts-drive";
 import { PwaRegister } from "@/components/pwa-register";
 
+/**
+ * 2026-12-20 대표님 긴급 지시 — 2027-01-01 00:00 공개 전까지 돌피니 위젯 스크립트 비노출.
+ * 2027-01-01 00:00 정시에 이 값만 true로 바꾸면 위젯이 그대로 다시 켜진다.
+ */
+const SHOW_DOLPHINY_SCRIPT = false;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -109,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh bg-paper text-ink antialiased">
         {children}
         <PwaRegister />
-        <script src="https://autoaction.site/dolphiny.js" data-site="travel.bizaito.com" data-theme="auto" defer />
+        {SHOW_DOLPHINY_SCRIPT && (<script src="https://autoaction.site/dolphiny.js" data-site="travel.bizaito.com" data-theme="auto" defer />)}
       </body>
     </html>
   );

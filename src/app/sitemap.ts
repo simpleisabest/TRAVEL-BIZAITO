@@ -7,6 +7,8 @@ import { categoriesWithData, categoriesWithPlaced, detailItems, provinces, radar
 import { jp } from "@/lib/japan";
 import { festivalGuides } from "@/data/festival-guides";
 import { expoGuides } from "@/data/expo-guides";
+import { placeHubs } from "@/data/place-categories";
+import { HOTSPOT_UPDATED_ISO } from "@/config/hotspots";
 
 export const dynamic = "force-static";
 
@@ -204,6 +206,51 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     });
+  }
+
+  // 🏘️ 고밀집 핫플 1차 (/markets/ · /hotspots/ · /venues/) — 한국어 전체 가이드 + 영어 기본 틀
+  const hotspotsUpdated = new Date(HOTSPOT_UPDATED_ISO);
+  for (const hub of Object.values(placeHubs)) {
+    entries.push({
+      url: `${site.url}/${hub.key}/`,
+      lastModified: hotspotsUpdated,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: { languages: { ko: `${site.url}/${hub.key}/`, en: `${site.url}/en/${hub.key}/` } },
+    });
+    entries.push({
+      url: `${site.url}/en/${hub.key}/`,
+      lastModified: hotspotsUpdated,
+      changeFrequency: "weekly",
+      priority: 0.7,
+      alternates: { languages: { ko: `${site.url}/${hub.key}/`, en: `${site.url}/en/${hub.key}/` } },
+    });
+    for (const guide of hub.guides) {
+      entries.push({
+        url: `${site.url}/${hub.key}/${guide.slug}/`,
+        lastModified: hotspotsUpdated,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        alternates: {
+          languages: {
+            ko: `${site.url}/${hub.key}/${guide.slug}/`,
+            en: `${site.url}/en/${hub.key}/${guide.slug}/`,
+          },
+        },
+      });
+      entries.push({
+        url: `${site.url}/en/${hub.key}/${guide.slug}/`,
+        lastModified: hotspotsUpdated,
+        changeFrequency: "monthly",
+        priority: 0.5,
+        alternates: {
+          languages: {
+            ko: `${site.url}/${hub.key}/${guide.slug}/`,
+            en: `${site.url}/en/${hub.key}/${guide.slug}/`,
+          },
+        },
+      });
+    }
   }
 
   return entries;

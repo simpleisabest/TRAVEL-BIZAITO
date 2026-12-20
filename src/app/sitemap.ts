@@ -6,6 +6,7 @@ import { locales } from "@/i18n";
 import { categoriesWithData, categoriesWithPlaced, detailItems, provinces, radar, spotPath } from "@/lib/radar";
 import { jp } from "@/lib/japan";
 import { festivalGuides } from "@/data/festival-guides";
+import { expoGuides } from "@/data/expo-guides";
 
 export const dynamic = "force-static";
 
@@ -157,6 +158,49 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           ko: `${site.url}/festivals/${festival.slug}/`,
           en: `${site.url}/en/festivals/${festival.slug}/`,
+        },
+      },
+    });
+  }
+
+  // 🏢 전국 주요 전시회·박람회 가이드 (/expos/ · /en/expos/) — 한국어 전체 가이드 + 영어 기본 틀
+  const exposUpdated = new Date("2026-12-21T10:00:00+09:00");
+  entries.push({
+    url: `${site.url}/expos/`,
+    lastModified: exposUpdated,
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: { languages: { ko: `${site.url}/expos/`, en: `${site.url}/en/expos/` } },
+  });
+  entries.push({
+    url: `${site.url}/en/expos/`,
+    lastModified: exposUpdated,
+    changeFrequency: "weekly",
+    priority: 0.7,
+    alternates: { languages: { ko: `${site.url}/expos/`, en: `${site.url}/en/expos/` } },
+  });
+  for (const expo of expoGuides) {
+    entries.push({
+      url: `${site.url}/expos/${expo.slug}/`,
+      lastModified: exposUpdated,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          ko: `${site.url}/expos/${expo.slug}/`,
+          en: `${site.url}/en/expos/${expo.slug}/`,
+        },
+      },
+    });
+    entries.push({
+      url: `${site.url}/en/expos/${expo.slug}/`,
+      lastModified: exposUpdated,
+      changeFrequency: "monthly",
+      priority: 0.5,
+      alternates: {
+        languages: {
+          ko: `${site.url}/expos/${expo.slug}/`,
+          en: `${site.url}/en/expos/${expo.slug}/`,
         },
       },
     });

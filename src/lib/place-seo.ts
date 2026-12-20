@@ -13,15 +13,16 @@ export function clampDescription(text: string, max = 160): string {
 }
 
 export function placeMetaDescription(guide: PlaceGuide): string {
-  return clampDescription(
-    `${guide.name} 방문 안내. ${guide.address}. ${guide.transit} ${guide.hours}. 주차·주변 정보를 정리한 방문 정보 안내입니다. 방문 전 공식 안내 확인.`,
-    160,
-  );
+  const raw = `${guide.name} 방문 안내. ${guide.address}. ${guide.transit} ${guide.hours}. 주차·주변 정보를 정리한 방문 정보 안내입니다. 방문 전 공식 안내 확인.`
+    // HTML 메타 태그에서 따옴표가 &#x27; 등으로 치환돼 글자 수가 늘지 않도록 굽은 따옴표로 바꾼다.
+    .replace(/'/g, "’")
+    .replace(/"/g, "”");
+  return clampDescription(raw, 160);
 }
 
 export function placeMetaDescriptionEn(guide: PlaceGuide): string {
-  return clampDescription(
-    `${guide.en.summary} ${guide.address}, Korea. Visitor information only.`,
-    155,
-  );
+  const raw = `${guide.en.summary} ${guide.address}, Korea. Visitor information only.`
+    .replace(/'/g, "’")
+    .replace(/"/g, "”");
+  return clampDescription(raw, 155);
 }

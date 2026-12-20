@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { familySites } from "@/config/family-sites";
 import { B2bPromo } from "@/components/b2b-promo";
 import { SupportMail } from "@/components/support-mail";
+import { DolpinyCallButton } from "@/components/dolphiny-call-button";
 import type { Dictionary, Locale } from "@/i18n";
 
 export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -105,6 +106,9 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
           <p>
             {f.phone} {site.business.phone}
           </p>
+          <div className="mt-3">
+            <DolpinyCallButton siteName="비자이토 트립" />
+          </div>
         </address>
       </div>
 

@@ -51,6 +51,24 @@ export default async function EventsPage({ params }: { params: Promise<{ lang: s
           >
             {lang === "ko" ? "전국 주요 전시회·박람회 30곳 가이드 보기 →" : "Korea exhibition guide — 30 expos →"}
           </Link>
+          <Link
+            href={lang === "ko" ? "/markets/" : "/en/markets/"}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:border-gold hover:text-gold"
+          >
+            {lang === "ko" ? "전국 전통시장·야시장 12곳 가이드 보기 →" : "Korea traditional & night market guide — 12 markets →"}
+          </Link>
+          <Link
+            href={lang === "ko" ? "/hotspots/" : "/en/hotspots/"}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:border-gold hover:text-gold"
+          >
+            {lang === "ko" ? "서울·전국 핫플 거리 12곳 가이드 보기 →" : "Korea hotspot streets guide — 12 places →"}
+          </Link>
+          <Link
+            href={lang === "ko" ? "/venues/" : "/en/venues/"}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:border-gold hover:text-gold"
+          >
+            {lang === "ko" ? "전국 콘서트장·경기장·공연장 12곳 가이드 보기 →" : "Korea arenas, stadiums & theaters — 12 venues →"}
+          </Link>
         </div>
         <EventsExplorer locale={lang} dict={dict} festivals={festivals} campsites={campsites} trails={trails} />
       </div>

@@ -38,14 +38,20 @@ export default async function EventsPage({ params }: { params: Promise<{ lang: s
         <p className="eyebrow">{dict.events.step}</p>
         <h1 className="display mt-2 max-w-[26ch] text-[32px] md:text-[44px]">{dict.events.title}</h1>
         <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-muted">{dict.events.subtitle}</p>
-        <p className="mt-4">
+        <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href={lang === "ko" ? "/festivals/" : "/en/festivals/"}
             className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:border-gold hover:text-gold"
           >
             {lang === "ko" ? "전국 대표 축제 42곳 가이드 보기 →" : "Korea festival guide — 42 festivals →"}
           </Link>
-        </p>
+          <Link
+            href={lang === "ko" ? "/expos/" : "/en/expos/"}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:border-gold hover:text-gold"
+          >
+            {lang === "ko" ? "전국 주요 전시회·박람회 30곳 가이드 보기 →" : "Korea exhibition guide — 30 expos →"}
+          </Link>
+        </div>
         <EventsExplorer locale={lang} dict={dict} festivals={festivals} campsites={campsites} trails={trails} />
       </div>
     </PageShell>

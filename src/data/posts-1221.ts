@@ -22,9 +22,10 @@ export const posts1221: Post[] = [
     "publishedAt": "2026-12-21",
     "minutes": 8,
     "images": [
-      "/blog-images/blog-codes-1.jpg",
-      "/blog-images/blog-codes-2.jpg",
-      "/blog-images/blog-prep-1.jpg"
+      "/blog-images/esim-install-order-1.jpg",
+      "/blog-images/esim-install-order-2.jpg",
+      "/blog-images/esim-install-order-3.jpg",
+      "/blog-images/esim-install-order-4.jpg"
     ],
     "sections": [
       {
@@ -32,7 +33,7 @@ export const posts1221: Post[] = [
         "paragraphs": [
           "출국 당일 공항에서 eSIM을 처음 설치하는 사람이 많습니다. 탑승 수속을 마치고 게이트에서 QR 코드를 스캔하다 인증이 안 되면, 그때는 도와줄 사람도 없고 시간도 쫓깁니다. 여행 첫날의 불안은 대부분 여기서 시작됩니다.",
           "결론부터 말하면, eSIM은 출발 하루 전 집에서 설치해 두고, 국내에서 개통 테스트까지 해 보는 것이 안전합니다. 현지에 도착하면 비행기 모드를 껐다 켜고 데이터 로밍을 켜는 두 단계만 하면 됩니다.",
-          "이 글은 일본·대만·동남아 등 2~6시간 거리 여행을 기준으로, 요금제를 고르는 기준과 출발 전 확인 순서를 정리했습니다. 요금과 제공량은 판매처마다, 시기마다 달라지므로 구매 화면의 최종 안내를 확인하세요."
+          "이 글은 겨울·1월에 떠나는 일본·대만·동남아 등 2~6시간 거리 여행을 기준으로, 요금제를 고르는 기준과 출발 전 확인 순서를 정리했습니다. 요금과 제공량은 판매처마다, 시기마다 달라지므로 구매 화면의 최종 안내를 확인하세요."
         ]
       },
       {
@@ -96,6 +97,18 @@ export const posts1221: Post[] = [
           "지도·번역·항공권 오프라인 저장",
           "휴대폰 충전기와 보조배터리, 변환 플러그 챙기기",
           "출국 전 집 와이파이로 eSIM 테스트 완료"
+        ]
+      },
+      {
+        "heading": "출발 전에 함께 보면 좋은 곳",
+        "paragraphs": [
+          "여행 준비와 함께 챙겨 두면 좋은 것들이 있습니다. 매일 반복되는 블로그 발행 일정을 자동으로 쌓고 싶다면 https://autoaction.site 에서 예시를 볼 수 있습니다. 내가 운영하는 홈페이지나 블로그가 검색에 잘 보이는지는 https://seo100point.com 에서 주소만 넣고 무료로 진단해 볼 수 있습니다.",
+          "겨울 여행 준비물이나 현지에서 겪은 일은 당근 모임 ‘AIㆍChatGPTㆍCodexㆍClaude’ (https://www.daangn.com/kr/group/791226/)에서도 나눌 수 있습니다. 여행 일정과 준비물을 한곳에 정리해 두는 구조가 필요하면 https://autoaction.site 에서 확인해 보세요."
+        ],
+        "list": [
+          "내 사이트 무료 진단 — 주소만 넣으면 100점 점수와 고칠 곳 (https://seo100point.com)",
+          "매일 검색 유입 글이 자동으로 발행되는 블로그 시스템 (https://autoaction.site)",
+          "당근 모임 ‘AIㆍChatGPTㆍCodexㆍClaude’ — 실전 질문과 여행 준비 이야기 (https://www.daangn.com/kr/group/791226/)"
         ]
       },
       {

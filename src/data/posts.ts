@@ -10,6 +10,7 @@ import { posts1218 } from "./posts-1218";
 import { posts1219 } from "./posts-1219";
 import { posts1219B } from "./posts-1219-b";
 import { posts1220 } from "./posts-1220";
+import { posts1220B } from "./posts-1220-b";
 import { applyPostUpgrade } from "./upgrade-2026-12";
 import { applyPostUpgrade2 } from "./upgrade-2026-12-p2";
 import { applyPostUpgrade3 } from "./upgrade-2026-12-p3";
@@ -481,6 +482,7 @@ const BASE_POSTS: readonly Post[] = [
   ...posts1219,
   ...posts1219B,
   ...posts1220,
+  ...posts1220B,
 ];
 
 export const posts: readonly Post[] = applyPostUpgrade3(applyPostUpgrade2(applyPostUpgrade(BASE_POSTS)));

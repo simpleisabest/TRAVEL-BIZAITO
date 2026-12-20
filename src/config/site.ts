@@ -19,6 +19,8 @@ export const site = {
   backgroundColor: "#f6f8fc",
   since: "2026",
   contactEmail: "asizio@naver.com",
+  /** 2026-12-20 대표님 지시(`[#132980]`·`[#132995]`) — 푸터 최하단 `[편지] support@travel.bizaito.com` 한 줄 */
+  supportEmail: "support@travel.bizaito.com",
   business: {
     company: "비자이토",
     owner: "유광호",

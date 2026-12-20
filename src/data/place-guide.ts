@@ -1,11 +1,11 @@
 /**
- * 고밀집 핫플 1차(/markets/ · /hotspots/ · /venues/) 공통 가이드 타입.
+ * 고밀집 핫플 1·2차(/markets/ · /hotspots/ · /venues/ · /hubs/ · /parks/ · /campus/) 공통 가이드 타입.
  *
- * - 모든 항목은 운영기관·지자체·공공 관광 안내로 확인한 공개 정보만 담는다.
+ * - 모든 항목은 운영기관·지자체·공공 안내로 확인한 공개 정보만 담는다.
  * - 운영시간·휴무·요금처럼 변동되는 정보는 "점포/일정에 따라 다름"으로 표기하고,
  *   방문 전 공식 안내를 확인하도록 안내한다.
  */
-export type PlaceCategory = "markets" | "hotspots" | "venues";
+export type PlaceCategory = "markets" | "hotspots" | "venues" | "hubs" | "parks" | "campus";
 
 export type PlaceFaq = { q: string; a: string };
 

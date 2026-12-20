@@ -13,11 +13,12 @@ import { placeMetaDescription, placeMetaDescriptionEn } from "@/lib/place-seo";
 const PUBLIC = path.join(process.cwd(), "public");
 
 describe("hotspots part1 data", () => {
-  it("세 카테고리 각 12곳, 총 36곳을 수록하고 슬러그가 겹치지 않는다", () => {
+  it("1차 세 카테고리 각 12곳, 총 36곳을 수록하고 슬러그가 겹치지 않는다", () => {
     expect(placeHubs.markets.guides).toHaveLength(12);
     expect(placeHubs.hotspots.guides).toHaveLength(12);
     expect(placeHubs.venues.guides).toHaveLength(12);
-    const slugs = Object.values(placeHubs).flatMap((hub) => hub.guides.map((guide) => guide.slug));
+    const part1 = [placeHubs.markets, placeHubs.hotspots, placeHubs.venues];
+    const slugs = part1.flatMap((hub) => hub.guides.map((guide) => guide.slug));
     expect(slugs).toHaveLength(36);
     expect(new Set(slugs).size).toBe(slugs.length);
   });

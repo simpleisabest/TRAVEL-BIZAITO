@@ -1,6 +1,9 @@
 import { hotspotGuides } from "@/data/hotspot-guides";
 import { marketGuides } from "@/data/market-guides";
 import { venueGuides } from "@/data/venue-guides";
+import { hubGuides } from "@/data/hub-guides";
+import { parkGuides } from "@/data/park-guides";
+import { campusGuides } from "@/data/campus-guides";
 import type { PlaceCategory, PlaceGuide } from "@/data/place-guide";
 
 /** 허브·상세 화면에서 쓰는 언어별 문구 묶음 */
@@ -267,13 +270,235 @@ const venueHub: PlaceHubEntry = {
   },
 };
 
+const hubHub: PlaceHubEntry = {
+  key: "hubs",
+  guides: hubGuides,
+  regions: ["서울", "인천", "대구", "대전", "전남광주", "부산"],
+  typeGroups: ["철도역", "공항", "버스터미널", "항만·크루즈"],
+  ko: {
+    title: "전국 KTX역·공항·터미널·크루즈 기항지 가이드 12곳 — 교통·주차·QR",
+    description:
+      "서울역·용산역·수서역·부산역·동대구역·광주송정역·대전역, 인천공항 제1·2여객터미널, 서울고속버스터미널, 부산항 국제여객터미널·인천항 크루즈터미널까지 주요 교통 거점 12곳의 주소·교통·주차·운영 정보를 정리한 방문 안내입니다.",
+    ogTitle: "전국 KTX역·공항·터미널·크루즈 기항지 가이드 12곳 | 비자이토 트립",
+    ogDescription:
+      "서울역·수서역·부산역·인천공항 T1·T2·서울고속버스터미널·부산항 국제여객터미널·인천항 크루즈터미널 등 교통 거점 12곳의 주소·교통·주차를 한곳에. 거점별 고유 QR 코드 포함.",
+    twitterTitle: "전국 KTX역·공항·터미널·크루즈 기항지 가이드 12곳 | 비자이토 트립",
+    twitterDescription: "전국 주요 KTX역·공항·터미널·크루즈 기항지 12곳의 주소·교통·주차를 한곳에.",
+    eyebrow: "전국 KTX역·공항·터미널·크루즈 기항지 가이드",
+    h1: "떠나는 길목, 한눈에 정리",
+    intro:
+      "서울역·용산역·수서역·부산역·동대구역·광주송정역·대전역 같은 KTX·고속철도역과 인천국제공항 제1·2여객터미널, 서울고속버스터미널, 부산항 국제여객터미널, 인천항 국제여객·크루즈터미널까지 전국 주요 교통 거점 12곳의 주소·대중교통·주차·운영 정보를 한곳에 정리했습니다. 거점마다 고유 QR 코드가 붙어 있어 현장에서 바로 열어 볼 수 있습니다.",
+    crumb: "교통 거점",
+    statLabels: ["수록 거점", "광역 지역", "거점 유형", "고유 QR 코드"],
+    filterRegionAria: "지역 선택",
+    filterTypeAria: "거점 유형 선택",
+    filterAllRegion: "전체 지역",
+    filterAllType: "전체 유형",
+    searchPlaceholder: "역·공항·터미널 검색 (예: 공항, 부산)",
+    searchAria: "교통 거점 검색",
+    countSuffix: "곳의 교통 거점",
+    emptyText: "조건에 맞는 거점이 없습니다. 다른 지역·유형을 고르거나 검색어를 바꿔 보세요.",
+    hoursTitle: "운행 시간은 이렇게 확인하세요",
+    hoursBody:
+      "열차·항공·여객선 시간표와 역사 운영시간은 날짜와 운항편에 따라 달라집니다. 주차요금·승강장·터미널 위치도 바뀔 수 있으니 방문 전 공식 안내를 꼭 확인해 주세요.",
+    sourceTitle: "자료 출처",
+    sourceBody:
+      "코레일·SR·인천국제공항공사·서울고속버스터미널·부산항만공사·인천항만공사 등 운영기관 공식 안내를 2026년 12월 21일 기준으로 확인했습니다. 주차요금·면수는 운영기관 안내를 따랐습니다.",
+    qrTitle: "고유 QR 코드",
+    qrBody:
+      "거점마다 페이지 주소가 다르고, QR 코드도 모두 따로 만들어 두었습니다. 각 거점 페이지에서 PNG·SVG로 내려받을 수 있습니다.",
+    enLinkLabel: "English outline: Transport hubs guide (EN)",
+  },
+  en: {
+    title: "Korea Transport Hubs Guide — 12 Stations, Airports & Terminals",
+    description:
+      "English outline of 12 Korean transport hubs — major rail stations, Incheon Airport terminals, the express bus terminal and port cruise terminals, with transport notes.",
+    ogTitle: "Korea Transport Hubs Guide | BIZAITO TRIP",
+    ogDescription: "Addresses, transport and parking notes for 12 major stations, airports and terminals in Korea.",
+    twitterTitle: "Korea Transport Hubs Guide | BIZAITO TRIP",
+    twitterDescription: "12 major stations, airports and terminals across Korea, with transport notes and QR codes.",
+    eyebrow: "Korea transport hubs guide",
+    h1: "Korea's transport hubs, one screen",
+    intro:
+      "An English outline of 12 major transport hubs across Korea — Seoul, Yongsan, Suseo, Busan, Dongdaegu, GwangjuSongjeong and Daejeon stations, Incheon Airport Terminals 1 and 2, Seoul Express Bus Terminal, Busan Port International Passenger Terminal and Incheon Port cruise terminal. The full guide is in Korean.",
+    crumb: "Transport hubs",
+    statLabels: ["Hubs", "Regions", "Hub types", "QR codes"],
+    filterRegionAria: "Filter by region",
+    filterTypeAria: "Filter by type",
+    filterAllRegion: "All regions",
+    filterAllType: "All types",
+    searchPlaceholder: "Search hub, region or type",
+    searchAria: "Search transport hubs",
+    countSuffix: "hubs",
+    emptyText: "No hub matches your filters. Try another region, type or search word.",
+    hoursTitle: "How timetables are listed",
+    hoursBody:
+      "Train, flight and ferry schedules change by date and service. Parking fees, platforms and terminal locations can also change — please check the official notice before you visit.",
+    sourceTitle: "Sources",
+    sourceBody:
+      "Official notices from Korail, SR, Incheon International Airport, Seoul Express Bus Terminal, Busan Port Authority and Incheon Port Authority, checked on 21 December 2026.",
+    qrTitle: "Unique QR codes",
+    qrBody: "Every hub has its own page and its own QR code, available as PNG and SVG on each page.",
+    enLinkLabel: "한국어 전체 가이드 보기 →",
+  },
+};
+
+const parkHub: PlaceHubEntry = {
+  key: "parks",
+  guides: parkGuides,
+  regions: ["강원", "서울", "제주", "경남", "경북", "부산", "전북"],
+  typeGroups: ["국립공원", "해수욕장", "스키장"],
+  ko: {
+    title: "전국 국립공원·해수욕장·스키장 가이드 12곳 — 교통·주차·QR",
+    description:
+      "설악산·북한산·한라산·지리산·경주국립공원, 해운대·광안리·경포·속초·협재해수욕장, 무주덕유산리조트·모나용평까지 전국 대표 국립공원·해수욕장·스키장 12곳의 주소·교통·주차·운영 정보를 정리한 방문 정보 안내입니다.",
+    ogTitle: "전국 국립공원·해수욕장·스키장 가이드 12곳 | 비자이토 트립",
+    ogDescription:
+      "설악산·북한산·한라산·지리산·경주국립공원, 해운대·광안리·경포·속초·협재해수욕장, 무주덕유산리조트·모나용평 12곳의 교통·주차·운영 정보를 한곳에.",
+    twitterTitle: "전국 국립공원·해수욕장·스키장 가이드 12곳 | 비자이토 트립",
+    twitterDescription: "전국 국립공원·해수욕장·스키장 12곳의 교통·주차·운영 정보를 한곳에.",
+    eyebrow: "전국 국립공원·해수욕장·스키장 가이드",
+    h1: "산과 바다, 계절마다 다른 풍경",
+    intro:
+      "설악산·북한산·한라산·지리산·경주국립공원 같은 국립공원, 해운대·광안리·경포·속초·협재해수욕장, 무주덕유산리조트와 모나용평까지 전국 대표 국립공원·해수욕장·스키장 12곳의 주소·대중교통·주차·운영 정보를 한곳에 정리했습니다. 장소마다 고유 QR 코드가 붙어 있어 현장에서 바로 열어 볼 수 있습니다.",
+    crumb: "국립공원·해수욕장·스키장",
+    statLabels: ["수록 명소", "광역 지역", "명소 유형", "고유 QR 코드"],
+    filterRegionAria: "지역 선택",
+    filterTypeAria: "명소 유형 선택",
+    filterAllRegion: "전체 지역",
+    filterAllType: "전체 유형",
+    searchPlaceholder: "공원·해변·스키장 검색 (예: 해수욕장, 제주)",
+    searchAria: "국립공원·해수욕장·스키장 검색",
+    countSuffix: "곳의 명소",
+    emptyText: "조건에 맞는 명소가 없습니다. 다른 지역·유형을 고르거나 검색어를 바꿔 보세요.",
+    hoursTitle: "개장·입산 시간은 이렇게 확인하세요",
+    hoursBody:
+      "국립공원 입산시간 통제, 해수욕장 개장 기간, 스키장 운영 시간은 계절과 날씨에 따라 달라집니다. 탐방로·리프트 운휴 여부도 수시로 바뀌니 방문 전 공식 안내를 꼭 확인해 주세요.",
+    sourceTitle: "자료 출처",
+    sourceBody:
+      "국립공원공단·각 지자체 관광 안내·한국관광공사·리조트 공식 홈페이지를 2026년 12월 21일 기준으로 확인했습니다. 주차요금·개장 기간은 운영기관 안내를 따랐습니다.",
+    qrTitle: "고유 QR 코드",
+    qrBody:
+      "명소마다 페이지 주소가 다르고, QR 코드도 모두 따로 만들어 두었습니다. 각 명소 페이지에서 PNG·SVG로 내려받을 수 있습니다.",
+    enLinkLabel: "English outline: National parks, beaches & ski resorts (EN)",
+  },
+  en: {
+    title: "Korea National Parks, Beaches & Ski Resorts — 12 Places & QR",
+    description:
+      "English outline of 12 Korean parks, beaches and ski resorts — Seoraksan, Bukhansan, Hallasan, Jirisan, Haeundae, Gwangalli, Gyeongpo, Sokcho, Hyeopjae, Muju, Yongpyong.",
+    ogTitle: "Korea National Parks, Beaches & Ski Resorts | BIZAITO TRIP",
+    ogDescription: "Addresses, transport and parking notes for 12 parks, beaches and ski resorts across Korea.",
+    twitterTitle: "Korea National Parks, Beaches & Ski Resorts | BIZAITO TRIP",
+    twitterDescription: "12 national parks, beaches and ski resorts across Korea, with transport notes and QR codes.",
+    eyebrow: "Korea national parks, beaches & ski resorts",
+    h1: "Korea's mountains and coasts, one screen",
+    intro:
+      "An English outline of 12 national parks, beaches and ski resorts across Korea — Seoraksan, Bukhansan, Hallasan, Jirisan and Gyeongju national parks, Haeundae, Gwangalli, Gyeongpo, Sokcho and Hyeopjae beaches, and Muju Deogyusan and Mona Yongpyong resorts. The full guide is in Korean.",
+    crumb: "Parks, beaches & ski resorts",
+    statLabels: ["Places", "Regions", "Place types", "QR codes"],
+    filterRegionAria: "Filter by region",
+    filterTypeAria: "Filter by type",
+    filterAllRegion: "All regions",
+    filterAllType: "All types",
+    searchPlaceholder: "Search park, beach or region",
+    searchAria: "Search parks and beaches",
+    countSuffix: "places",
+    emptyText: "No place matches your filters. Try another region, type or search word.",
+    hoursTitle: "How opening and trail times are listed",
+    hoursBody:
+      "National park trail gates, beach seasons and ski hours change with the season and weather. Check the official notice before you visit.",
+    sourceTitle: "Sources",
+    sourceBody:
+      "Korea National Park Service, regional tourism offices, Korea Tourism Organization and official resort websites, checked on 21 December 2026.",
+    qrTitle: "Unique QR codes",
+    qrBody: "Every place has its own page and its own QR code, available as PNG and SVG on each page.",
+    enLinkLabel: "한국어 전체 가이드 보기 →",
+  },
+};
+
+const campusHub: PlaceHubEntry = {
+  key: "campus",
+  guides: campusGuides,
+  regions: ["서울", "경기", "대전", "부산"],
+  typeGroups: ["종합병원", "대학 캠퍼스"],
+  ko: {
+    title: "전국 대형 종합병원·대학 캠퍼스 가이드 12곳 — 교통·주차·QR",
+    description:
+      "서울대학교병원·강남세브란스병원·서울아산병원·세브란스병원·서울성모병원·분당서울대학교병원, 서울대 관악·연세대 신촌·고려대 안암·성균관대·KAIST·부산대까지 대형 종합병원·대학 캠퍼스 12곳의 주소·교통·주차 정보를 정리했습니다.",
+    ogTitle: "전국 대형 종합병원·대학 캠퍼스 가이드 12곳 | 비자이토 트립",
+    ogDescription:
+      "서울대학교병원·세브란스병원·서울아산병원·서울성모병원·분당서울대병원과 서울대·연세대·고려대·성균관대·KAIST·부산대 12곳의 교통·주차 정보를 한곳에.",
+    twitterTitle: "전국 대형 종합병원·대학 캠퍼스 가이드 12곳 | 비자이토 트립",
+    twitterDescription: "대형 종합병원·대학 캠퍼스 12곳의 주소·교통·주차 정보를 한곳에.",
+    eyebrow: "전국 대형 종합병원·대학 캠퍼스 가이드",
+    h1: "병원과 캠퍼스 가는 길, 한눈에",
+    intro:
+      "서울대학교병원·강남세브란스병원·서울아산병원·세브란스병원·서울성모병원·분당서울대학교병원 같은 대형 종합병원과 서울대학교 관악·연세대학교 신촌·고려대학교 안암·성균관대학교·KAIST 대전·부산대학교 부산캠퍼스까지 12곳의 주소·대중교통·주차·운영 정보를 한곳에 정리했습니다. 곳마다 고유 QR 코드가 붙어 있어 현장에서 바로 열어 볼 수 있습니다.",
+    crumb: "종합병원·대학 캠퍼스",
+    statLabels: ["수록 시설", "광역 지역", "시설 유형", "고유 QR 코드"],
+    filterRegionAria: "지역 선택",
+    filterTypeAria: "시설 유형 선택",
+    filterAllRegion: "전체 지역",
+    filterAllType: "전체 유형",
+    searchPlaceholder: "병원·대학 검색 (예: 병원, 대전)",
+    searchAria: "종합병원·대학 캠퍼스 검색",
+    countSuffix: "곳의 병원·캠퍼스",
+    emptyText: "조건에 맞는 시설이 없습니다. 다른 지역·유형을 고르거나 검색어를 바꿔 보세요.",
+    hoursTitle: "진료·개방 시간은 이렇게 확인하세요",
+    hoursBody:
+      "병원 진료시간·휴진일과 응급실 운영, 대학 캠퍼스 건물 개방 시간은 기관과 날짜에 따라 달라집니다. 주차요금·면회·출입 규정도 수시로 바뀌니 방문 전 공식 안내를 꼭 확인해 주세요.",
+    sourceTitle: "자료 출처",
+    sourceBody:
+      "각 병원·대학교 공식 홈페이지와 건강보험심사평가원 병원정보를 2026년 12월 21일 기준으로 확인했습니다. 진료시간·주차요금은 기관 안내를 따랐습니다.",
+    qrTitle: "고유 QR 코드",
+    qrBody:
+      "시설마다 페이지 주소가 다르고, QR 코드도 모두 따로 만들어 두었습니다. 각 시설 페이지에서 PNG·SVG로 내려받을 수 있습니다.",
+    enLinkLabel: "English outline: Major hospitals & university campuses (EN)",
+  },
+  en: {
+    title: "Korea Major Hospitals & University Campuses — 12 Places & QR",
+    description:
+      "English outline of 12 major Korean hospitals and university campuses — SNU, Severance, Asan, Seoul St. Mary's, SNU Bundang, Yonsei, Korea, SKKU, KAIST and PNU.",
+    ogTitle: "Korea Major Hospitals & University Campuses | BIZAITO TRIP",
+    ogDescription: "Addresses, transport and parking notes for 12 major hospitals and university campuses in Korea.",
+    twitterTitle: "Korea Major Hospitals & University Campuses | BIZAITO TRIP",
+    twitterDescription: "12 major hospitals and university campuses across Korea, with transport notes and QR codes.",
+    eyebrow: "Korea major hospitals & university campuses",
+    h1: "Korea's big hospitals and campuses, one screen",
+    intro:
+      "An English outline of 12 major hospitals and university campuses across Korea — Seoul National University Hospital, Gangnam Severance, Asan Medical Center, Severance, Seoul St. Mary's, SNU Bundang Hospital, SNU Gwanak, Yonsei Sinchon, Korea University Anam, Sungkyunkwan University, KAIST and Pusan National University. The full guide is in Korean.",
+    crumb: "Major hospitals & campuses",
+    statLabels: ["Places", "Regions", "Place types", "QR codes"],
+    filterRegionAria: "Filter by region",
+    filterTypeAria: "Filter by type",
+    filterAllRegion: "All regions",
+    filterAllType: "All types",
+    searchPlaceholder: "Search hospital, campus or region",
+    searchAria: "Search hospitals and campuses",
+    countSuffix: "places",
+    emptyText: "No place matches your filters. Try another region, type or search word.",
+    hoursTitle: "How opening hours are listed",
+    hoursBody:
+      "Hospital clinic hours and campus building access vary by department and date. Parking fees and visiting rules can change — check the official notice before you visit.",
+    sourceTitle: "Sources",
+    sourceBody:
+      "Official hospital and university websites and Korean Health Insurance Review and Assessment Service listings, checked on 21 December 2026.",
+    qrTitle: "Unique QR codes",
+    qrBody: "Every place has its own page and its own QR code, available as PNG and SVG on each page.",
+    enLinkLabel: "한국어 전체 가이드 보기 →",
+  },
+};
+
 export const placeHubs: Record<PlaceCategory, PlaceHubEntry> = {
   markets: marketHub,
   hotspots: hotspotHub,
   venues: venueHub,
+  hubs: hubHub,
+  parks: parkHub,
+  campus: campusHub,
 };
 
-export const placeCategoryOrder: readonly PlaceCategory[] = ["markets", "hotspots", "venues"];
+export const placeCategoryOrder: readonly PlaceCategory[] = ["markets", "hotspots", "venues", "hubs", "parks", "campus"];
 
 export function hubFor(category: PlaceCategory): PlaceHubEntry {
   return placeHubs[category];

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { LogoMark } from "@/components/logo";
 import { site } from "@/config/site";
 import { familySites } from "@/config/family-sites";
+import { B2bPromo } from "@/components/b2b-promo";
+import { SupportMail } from "@/components/support-mail";
 import type { Dictionary, Locale } from "@/i18n";
 
 export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -62,6 +64,11 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
         </div>
       </section>
 
+      {/* 2026-12-20 대표님 최종 확정(`[#133112]`) — 푸터 법적 고지 바로 위, 운영사 안내 박스 1장. */}
+      <div className="shell pt-8">
+        <B2bPromo />
+      </div>
+
       <div className="shell grid gap-10 py-10 md:grid-cols-[1.15fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
@@ -96,12 +103,6 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
           </p>
           <p>{site.business.address}</p>
           <p>
-            {f.email}{" "}
-            <a href={`mailto:${site.business.email}`} className="underline decoration-line hover:text-ink">
-              {site.business.email}
-            </a>
-          </p>
-          <p>
             {f.phone} {site.business.phone}
           </p>
         </address>
@@ -113,6 +114,9 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
             © {site.since} {locale === "ko" ? site.name : site.nameEn}. {f.rights}
           </p>
           <p className="max-w-xl sm:text-right">{f.disclaimer}</p>
+        </div>
+        <div className="shell pb-5 text-[11.5px] leading-relaxed text-muted">
+          <SupportMail email={site.supportEmail} />
         </div>
       </div>
     </footer>

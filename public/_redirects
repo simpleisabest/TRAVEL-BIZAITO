@@ -7,3 +7,37 @@
 /radar/* /ko/radar/:splat 301
 /spot/* /ko/spot/:splat 301
 /theme/* /ko/theme/:splat 301
+
+# 끝 슬래시 없는 주소 → 슬래시 있는 정식 주소로 301 (2026-12-21)
+/festivals /festivals/ 301
+/expos /expos/ 301
+/markets /markets/ 301
+/hotspots /hotspots/ 301
+/venues /venues/ 301
+/hubs /hubs/ 301
+/parks /parks/ 301
+/campus /campus/ 301
+/en/festivals /en/festivals/ 301
+/en/expos /en/expos/ 301
+/en/markets /en/markets/ 301
+/en/hotspots /en/hotspots/ 301
+/en/venues /en/venues/ 301
+/en/hubs /en/hubs/ 301
+/en/parks /en/parks/ 301
+/en/campus /en/campus/ 301
+/festivals/:slug /festivals/:slug/ 301
+/expos/:slug /expos/:slug/ 301
+/markets/:slug /markets/:slug/ 301
+/hotspots/:slug /hotspots/:slug/ 301
+/venues/:slug /venues/:slug/ 301
+/hubs/:slug /hubs/:slug/ 301
+/parks/:slug /parks/:slug/ 301
+/campus/:slug /campus/:slug/ 301
+/en/festivals/:slug /en/festivals/:slug/ 301
+/en/expos/:slug /en/expos/:slug/ 301
+/en/markets/:slug /en/markets/:slug/ 301
+/en/hotspots/:slug /en/hotspots/:slug/ 301
+/en/venues/:slug /en/venues/:slug/ 301
+/en/hubs/:slug /en/hubs/:slug/ 301
+/en/parks/:slug /en/parks/:slug/ 301
+/en/campus/:slug /en/campus/:slug/ 301

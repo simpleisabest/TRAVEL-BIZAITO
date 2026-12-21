@@ -1,0 +1,36 @@
+# 비자이토 트립 (travel.bizaito.com)
+
+> 11개국 여행 가이드와 예산 계산, 날짜별 일정, 할인 정보, 축제·캠핑 정보를 한 곳에 모은 여행 큐레이션 포털입니다. 출발지와 목적지만 고르면 예상 경비를 항목별로 나눠 보여 드리고, 일정과 체크리스트, 예약 링크까지 한 번에 정리합니다. 항공·숙소·액티비티 링크에는 제휴 고지를 표시합니다.
+> 운영: 비자이토(BIZAITO) · 문의: support@travel.bizaito.com
+
+## 주요 페이지 (한국어)
+
+- [홈](https://travel.bizaito.com/ko/)
+- [나라별 여행 가이드](https://travel.bizaito.com/ko/guides/): 대한민국·일본·베트남·태국·대만·싱가포르·미국·호주·프랑스·이탈리아·스페인 11개국의 예산·가기 좋은 달·입국 안내·추천 일정을 정리했습니다.
+- [할인코드·제휴](https://travel.bizaito.com/ko/deals/): 항공·숙소·액티비티·유심·렌터카·공항 픽업 등 제휴처 공식 할인 페이지로 연결합니다. 할인율·금액은 조건에 따라 달라집니다.
+- [축제·캠핑](https://travel.bizaito.com/ko/events/): 국내외 축제 달력과 캠핑장·등산로, 전시회·전통시장·공연장·교통 거점·국립공원·대학 캠퍼스 정보를 정리했습니다.
+- [여행 데이터 레이더](https://travel.bizaito.com/ko/radar/): 축제·산·사찰·해수욕장 실측 목록입니다.
+- [여행 칼럼](https://travel.bizaito.com/blog/): 예산·예약·축제·캠핑에 관한 칼럼입니다.
+- [English](https://travel.bizaito.com/en/)
+
+## 나라별 도구 (일본 예시)
+
+- [일본 여행 가이드](https://travel.bizaito.com/ko/jp/)
+- [일본 여행 예산·일정 계산기](https://travel.bizaito.com/ko/jp/budget/): 일수·인원·스타일을 고르면 항공·숙소·식비·교통·액티비티·예비비를 나눠 1인 기준으로 계산하고 날짜별 일정 뼈대를 보여 드립니다.
+- [일본 입국·준비물 자가진단](https://travel.bizaito.com/ko/jp/check/)
+- [도쿄 vs 오사카·교토 도시 비교](https://travel.bizaito.com/ko/jp/compare/)
+- [일본 여행 맞춤 체크리스트](https://travel.bizaito.com/ko/jp/checklist/): 체크한 내용은 브라우저에만 저장되고 서버로 보내지 않습니다.
+- [일본 현지 가이드](https://travel.bizaito.com/ko/jp/guide/)
+
+## 운영 원칙
+
+- 항공·숙소·액티비티 등 제휴 링크에는 제휴 고지를 표시합니다.
+- 화면에 표시되는 예상 경비·환율·할인 정보는 기준일 시점의 참고용이며, 실제 조건은 예약처 안내를 따릅니다.
+
+## 안내
+
+- 사이트 소개: https://travel.bizaito.com/about/
+- 제휴 고지: https://travel.bizaito.com/disclosure/
+- 이용약관: https://travel.bizaito.com/terms/
+- 개인정보처리방침: https://travel.bizaito.com/privacy/
+- 사이트맵: https://travel.bizaito.com/sitemap.xml

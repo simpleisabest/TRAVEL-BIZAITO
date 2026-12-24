@@ -18,7 +18,7 @@ export const site = {
   themeColor: "#1d5ee6",
   backgroundColor: "#f6f8fc",
   since: "2026",
-  contactEmail: "asizio@naver.com",
+  contactEmail: "support@travel.bizaito.com",
   /** 2026-12-20 대표님 지시(`[#132980]`·`[#132995]`) — 푸터 최하단 `[편지] support@travel.bizaito.com` 한 줄 */
   supportEmail: "support@travel.bizaito.com",
   business: {
@@ -27,7 +27,7 @@ export const site = {
     businessNumber: "496-11-03655",
     mailOrderNumber: "제2026-서울강서-3410호",
     address: "서울 강서구 금낭화로23길 25, 604동 403호",
-    email: "asizio@naver.com",
+    email: "support@travel.bizaito.com",
     /** 전자상거래법상 표시하는 사업자 연락처. 스팸 방지를 위해 tel: 링크 없이 일반 텍스트로만 표시한다. */
     phone: "0507-0179-3889",
   },

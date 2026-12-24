@@ -181,7 +181,7 @@ export default function FrenchTravelPage() {
               <a href="https://bestpickjournal.com/fr/" hrefLang="fr">Comparatifs en français</a>
               <a href="https://neostools.com/fr" hrefLang="fr">Calculateurs gratuits</a>
               <a href="/fr/mentions-legales/">Mentions légales</a>
-              <a href="mailto:simpleisabest@gmail.com">Contact</a>
+              <a href="mailto:support@travel.bizaito.com">Contact</a>
             </nav>
             <p className="frp-operator">
               BIZAITO Trip est un service de BIZAITO · Représentant : Kwangho You (유광호) · Numéro d&apos;entreprise 496-11-03655 ·

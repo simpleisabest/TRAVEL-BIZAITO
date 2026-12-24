@@ -11,7 +11,7 @@ import { categories } from "../lib/categories.mjs";
 import { provinces, provinceByQid } from "../lib/provinces.mjs";
 
 const ENDPOINT = "https://query.wikidata.org/sparql";
-const USER_AGENT = "BIZAITO-TRAVEL-RADAR/1.0 (+https://travel.bizaito.com; asizio@naver.com)";
+const USER_AGENT = "BIZAITO-TRAVEL-RADAR/1.0 (+https://travel.bizaito.com; support@travel.bizaito.com)";
 const TIMEOUT_MS = 90_000;
 const RETRY_DELAYS = [0, 3000, 9000];
 

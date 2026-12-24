@@ -97,7 +97,7 @@ const de: TravelL10n = {
     { label: "Nutzungsbedingungen", href: "/terms/" },
   ],
   footerLegal: [
-    "BIZAITO Trip ist ein Dienst von BIZAITO · Vertreten durch Kwangho You (유광호) · Handelsregisternummer 496-11-03655 · Anmeldung für den Fernabsatz 2026-Seoul-Gangseo-3410 · 25, Geumnanghwa-ro 23-gil, Gangseo-gu, Seoul, Südkorea · Kontakt: simpleisabest@gmail.com",
+    "BIZAITO Trip ist ein Dienst von BIZAITO · Vertreten durch Kwangho You (유광호) · Handelsregisternummer 496-11-03655 · Anmeldung für den Fernabsatz 2026-Seoul-Gangseo-3410 · 25, Geumnanghwa-ro 23-gil, Gangseo-gu, Seoul, Südkorea · Kontakt: support@travel.bizaito.com",
     "Die Schätzung ist unverbindlich. Sie ersetzt weder ein Angebot noch eine Buchung und enthält keine Versicherung, Kartengebühren oder persönliche Ausgaben.",
   ],
   pack: {
@@ -210,7 +210,7 @@ const es: TravelL10n = {
     { label: "Términos", href: "/terms/" },
   ],
   footerLegal: [
-    "BIZAITO Trip es un servicio de BIZAITO · Representante: Kwangho You (유광호) · Número de empresa 496-11-03655 · Declaración de venta a distancia 2026-Seoul-Gangseo-3410 · 25, Geumnanghwa-ro 23-gil, Gangseo-gu, Seúl, Corea del Sur · Contacto: simpleisabest@gmail.com",
+    "BIZAITO Trip es un servicio de BIZAITO · Representante: Kwangho You (유광호) · Número de empresa 496-11-03655 · Declaración de venta a distancia 2026-Seoul-Gangseo-3410 · 25, Geumnanghwa-ro 23-gil, Gangseo-gu, Seúl, Corea del Sur · Contacto: support@travel.bizaito.com",
     "La estimación es orientativa. No sustituye una oferta ni una reserva e incluye seguro, comisiones de tarjeta ni gastos personales.",
   ],
   pack: {
@@ -323,7 +323,7 @@ const ja: TravelL10n = {
     { label: "利用規約", href: "/terms/" },
   ],
   footerLegal: [
-    "BIZAITO Trip は BIZAITO のサービスです · 代表者：Kwangho You（유광호）· 事業者番号 496-11-03655 · 通信販売届出 2026-Seoul-Gangseo-3410 · 韓国 ソウル市江西区 クムナンファ路23キル25 · 連絡先：simpleisabest@gmail.com",
+    "BIZAITO Trip は BIZAITO のサービスです · 代表者：Kwangho You（유광호）· 事業者番号 496-11-03655 · 通信販売届出 2026-Seoul-Gangseo-3410 · 韓国 ソウル市江西区 クムナンファ路23キル25 · 連絡先：support@travel.bizaito.com",
     "見積もりは目安です。提案や予約の代わりではなく、保険・カード手数料・個人的な買い物は含みません。",
   ],
   pack: {

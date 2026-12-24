@@ -114,7 +114,7 @@ async function audit(page, path, opts) {
       hasCheck: text.includes("방문 전 공식 안내를 꼭 확인해 주세요."),
       hasRequest: text.includes("정보 수정·삭제 요청: support@bizaito.com"),
       hasLangLine: text.includes("전 세계 언어 지원 · 엔진 탑재"),
-      hasForbidden: /pf\.kakao|010-8040-7997|카카오톡|dolphiny|안내봇/i.test(document.documentElement.innerHTML),
+      hasForbidden: /pf\.kakao|010[-\s.]?\d{3,4}[-\s.]?\d{4}|카카오톡|dolphiny|안내봇/i.test(document.documentElement.innerHTML),
       sharedBtn: !!document.querySelector('button[aria-label="공유"], button[aria-label="Share"]'),
       bodyBg: getComputedStyle(document.body).backgroundColor,
       stickyTop,

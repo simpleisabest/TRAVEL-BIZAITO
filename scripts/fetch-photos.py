@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public/blog-images"
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "BizaitoTrip/1.0 (https://travel.bizaito.com; asizio@naver.com)"
+UA = "BizaitoTrip/1.0 (https://travel.bizaito.com; support@travel.bizaito.com)"
 
 OK_LICENSES = ("cc0", "public domain", "pd-", "pd ", "no restrictions", "copyrighted free use")
 

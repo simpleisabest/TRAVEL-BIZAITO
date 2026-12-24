@@ -47,7 +47,7 @@ export default function Page() {
               <li><strong>Numéro d’entreprise :</strong> 496-11-03655 (Corée du Sud)</li>
               <li><strong>Déclaration de vente à distance :</strong> 2026-Seoul-Gangseo-3410</li>
               <li><strong>Adresse :</strong> 25, Geumnanghwa-ro 23-gil, Gangseo-gu, Séoul, Corée du Sud</li>
-              <li><strong>Contact :</strong> <a href="mailto:simpleisabest@gmail.com">simpleisabest@gmail.com</a></li>
+              <li><strong>Contact :</strong> <a href="mailto:support@travel.bizaito.com">support@travel.bizaito.com</a></li>
             </ul>
           </section>
 
@@ -78,7 +78,7 @@ export default function Page() {
             <p>
               Le calculateur fonctionne dans votre navigateur : les montants que vous saisissez ne sont envoyés à aucun serveur. Aucun compte n’est demandé.
               Des statistiques agrégées de visite peuvent être collectées, et les liens affiliés peuvent déposer des cookies de suivi chez le partenaire.
-              Pour toute demande, écrivez à <a href="mailto:simpleisabest@gmail.com">simpleisabest@gmail.com</a>.
+              Pour toute demande, écrivez à <a href="mailto:support@travel.bizaito.com">support@travel.bizaito.com</a>.
             </p>
           </section>
 

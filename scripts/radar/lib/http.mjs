@@ -1,7 +1,7 @@
 /**
  * 수집기 공통 HTTP 유틸 — 재시도·타임아웃·User-Agent.
  */
-const USER_AGENT = "BIZAITO-TRAVEL-RADAR/1.0 (+https://travel.bizaito.com; asizio@naver.com)";
+const USER_AGENT = "BIZAITO-TRAVEL-RADAR/1.0 (+https://travel.bizaito.com; support@travel.bizaito.com)";
 
 export async function fetchText(url, { timeout = 30_000, attempts = 3, accept = "*/*" } = {}) {
   let lastError;

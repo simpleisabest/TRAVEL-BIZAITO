@@ -63,7 +63,7 @@ for (const item of PAGES) {
         legal: document.body.innerText.includes("공식 운영기관이 아닌 방문 정보 안내입니다."),
         check: document.body.innerText.includes("방문 전 공식 안내를 꼭 확인해 주세요."),
         request: document.body.innerText.includes("정보 수정·삭제 요청: support@bizaito.com"),
-        forbidden: /pf\.kakao|010-8040-7997|카카오톡|dolphiny|안내봇/i.test(document.documentElement.innerHTML),
+        forbidden: /pf\.kakao|010[-\s.]?\d{3,4}[-\s.]?\d{4}|카카오톡|dolphiny|안내봇/i.test(document.documentElement.innerHTML),
       };
     });
     if (item.shot && mode === "light") {

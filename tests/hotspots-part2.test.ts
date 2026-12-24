@@ -80,7 +80,7 @@ describe("hotspots part2 data (/hubs/ · /parks/ · /campus/)", () => {
     expect(HOTSPOT_REQUEST_LINE).toBe("정보 수정·삭제 요청: support@bizaito.com");
     expect(SHOW_HOTSPOT_INFO_BOT).toBe(false);
     const serialized = JSON.stringify(PART2);
-    expect(/pf\.kakao|010-8040-7997|카카오톡|dolphiny|안내봇/i.test(serialized)).toBe(false);
+    expect(/pf\.kakao|010[-\s.]?\d{3,4}[-\s.]?\d{4}|카카오톡|dolphiny|안내봇/i.test(serialized)).toBe(false);
   });
 
   it("허브 메타 설명은 50~170자 안이다", () => {

@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = join(HERE, "../../src/data/travel-global/jp.json");
 
-const UA = "BIZAITO-TRAVEL-GLOBAL/1.0 (+https://travel.bizaito.com; asizio@naver.com)";
+const UA = "BIZAITO-TRAVEL-GLOBAL/1.0 (+https://travel.bizaito.com; support@travel.bizaito.com)";
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
 async function request(url, { method = "GET", body = null, timeout = 45_000, attempts = 2 } = {}) {

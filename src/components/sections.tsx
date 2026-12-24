@@ -224,18 +224,14 @@ export function SponsorSlot({ dict }: { dict: Dictionary }) {
 
 /** ⑪ FAQ */
 export function Faq({ dict }: { dict: Dictionary }) {
+  /* 2026-12-24 — 질문형 H3 제목 + 바로 아래 직답 문단(40자+)으로 정리해 AI가 답을 그대로 인용하기 쉽게 한다. */
   return (
     <div className="mt-6 divide-y divide-line border-y border-line">
       {dict.faq.items.map((item) => (
-        <details key={item.q} className="group py-4">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14.5px] font-bold">
-            {item.q}
-            <span className="text-gold transition group-open:rotate-45" aria-hidden="true">
-              +
-            </span>
-          </summary>
-          <p className="mt-2.5 max-w-3xl text-[13.5px] leading-relaxed text-muted">{item.a}</p>
-        </details>
+        <div key={item.q} className="py-4">
+          <h3 className="text-[15px] font-bold leading-snug">{item.q}</h3>
+          <p className="mt-2 max-w-3xl text-[13.5px] leading-relaxed text-muted">{item.a}</p>
+        </div>
       ))}
     </div>
   );

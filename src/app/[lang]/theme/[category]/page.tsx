@@ -39,14 +39,27 @@ export async function generateMetadata({
   const provincesWithData = provinces.filter((province) =>
     list.some((item) => item.province === province.code),
   );
+  // 2026-12-24 CTR 개선: 검색어(예: "폭포")에 맞는 앞머리 + 시도별 개수 숫자를 스니펫에 넣는다.
+  const perProvinceTop = provincesWithData
+    .map((province) => ({
+      short: province.short,
+      count: list.filter((item) => item.province === province.code).length,
+    }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 5);
+  const provinceLine = perProvinceTop.map((entry) => `${entry.short} ${entry.count}`).join(" · ");
   return {
-    title: `전국 ${category.ko} ${list.length.toLocaleString("ko-KR")}곳 — 시도별 목록`,
-    description: `전국 ${category.ko} ${list.length.toLocaleString("ko-KR")}곳을 시도별로 정리했습니다. ${formatDate(radar.generatedAt)} 수집 기준, 이름·좌표·지도 링크 포함.`,
+    title: `전국 ${category.ko} ${list.length.toLocaleString("ko-KR")}곳 — ${perProvinceTop
+      .slice(0, 3)
+      .map((entry) => `${entry.short} ${entry.count}`)
+      .join("·")} 시도별 목록`,
+    description: `전국 ${category.ko} ${list.length.toLocaleString("ko-KR")}곳을 ${provincesWithData.length}개 시도로 정리했습니다. ${provinceLine}. 이름·좌표·지도 링크 포함 (${formatDate(radar.generatedAt)} 기준).`,
     alternates: { canonical: `/ko/theme/${category.code}/` },
     openGraph: {
-      title: `전국 ${category.ko} | 비자이토 트립`,
-      description: `${list.length.toLocaleString("ko-KR")}곳 · ${provincesWithData.length}개 시도`,
+      title: `전국 ${category.ko} ${list.length.toLocaleString("ko-KR")}곳 | 비자이토 트립`,
+      description: `전국 ${category.ko} ${list.length.toLocaleString("ko-KR")}곳을 ${provincesWithData.length}개 시도로 정리했습니다. ${provinceLine}. 이름·좌표·지도 링크 포함 (${formatDate(radar.generatedAt)} 기준).`,
       url: `${site.url}/ko/theme/${category.code}/`,
+      images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: `전국 ${category.ko} — 비자이토 트립` }],
     },
   };
 }

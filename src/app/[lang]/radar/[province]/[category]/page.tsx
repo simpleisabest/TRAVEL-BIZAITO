@@ -64,16 +64,21 @@ export async function generateMetadata({
   const category = categoryByCode.get(categoryCode as never);
   if (!isLocale(lang) || lang !== "ko" || !province || !category) return {};
   const list = itemsOf(province.code, category.code);
+  // 2026-12-24 CTR 개선: 검색어(예: "부산 산")에 그대로 닿는 앞머리 + 실제 항목 이름·높이를 스니펫에 넣는다.
+  const lead = sortItems(list).slice(0, 3);
+  const leadNames = lead.map((item) => item.name).join("·");
+  const leadLine = lead
+    .map((item) => (item.elevation !== null ? `${item.name} ${item.elevation.toLocaleString("ko-KR")}m` : item.name))
+    .join(" · ");
   return {
-    title: `${province.short} ${category.ko} ${list.length}곳 — 위치·지도 목록`,
-    description: `${province.ko} ${category.ko} ${list.length}곳을 ${formatDate(radar.generatedAt)} 수집 기준으로 정리했습니다. ${aggregates(list)
-      .slice(0, 2)
-      .join(" · ")}.`,
+    title: `${province.short} ${category.ko} ${list.length}곳 — ${leadNames} 위치·지도`,
+    description: `${province.ko} ${category.ko} ${list.length}곳. ${leadLine} 등 위치·좌표·지도 링크를 한 페이지에 정리했습니다. ${formatDate(radar.generatedAt)} 기준.`,
     alternates: { canonical: `/ko/radar/${province.code}/${category.code}/` },
     openGraph: {
       title: `${province.short} ${category.ko} ${list.length}곳 | 비자이토 트립`,
-      description: aggregates(list).join(" · "),
+      description: `${leadLine} 등 ${list.length}곳 — ${aggregates(list).join(" · ")}`,
       url: `${site.url}/ko/radar/${province.code}/${category.code}/`,
+      images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: `${province.short} ${category.ko} — 비자이토 트립` }],
     },
   };
 }

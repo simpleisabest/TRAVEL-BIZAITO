@@ -36,9 +36,21 @@ export async function generateMetadata({
   const country = getCountry(code);
   if (!country) return {};
   const title = locale === "ko" ? `${country.name.ko} 여행 가이드 — 예산·일정·입국 안내` : `${country.name.en} travel guide — cost, plan, entry`;
+  // 2026-12-24 CTR 개선: 맨몸 소개문 대신 실제 예산 숫자와 추천 시기를 스니펫에 넣는다(160자 안에).
+  const metaBudget = planBudget({ origin: "kr", dest: country.code, days: 4, party: 1, style: "balanced", themes: [] });
+  const metaMonths = country.bestMonths.map((m) => monthLabel(m, locale)).join(" · ");
+  const metaNumbers =
+    locale === "ko"
+      ? `4일 1인 약 ${formatKrw(metaBudget.perPerson, "ko")}; 추천 시기 ${metaMonths}.`
+      : `4 days ≈ ${formatKrw(metaBudget.perPerson, locale)} per person; best ${metaMonths}.`;
+  const introSentences = country.intro[locale].split(/(?<=[.!?。])\s+/);
+  while (introSentences.length > 1 && `${introSentences.join(" ")} ${metaNumbers}`.length > 160) introSentences.pop();
+  const metaDescriptionRaw = `${introSentences.join(" ")} ${metaNumbers}`;
+  const metaDescription =
+    metaDescriptionRaw.length > 165 ? `${metaDescriptionRaw.slice(0, 160).trimEnd()}…` : metaDescriptionRaw;
   return {
     title,
-    description: country.intro[locale],
+    description: metaDescription,
     alternates: {
       canonical: `/${locale}/${country.code}/`,
       languages: Object.fromEntries(locales.map((code2) => [code2, `/${code2}/${country.code}/`])),
@@ -46,12 +58,12 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       title,
-      description: country.intro[locale],
+      description: metaDescription,
       url: `${site.url}/${locale}/${country.code}/`,
       siteName: site.name,
       images: [{ url: country.photos[0], width: 1400, height: 900, alt: country.name[locale] }],
     },
-    twitter: { card: "summary_large_image", title, description: country.intro[locale], images: [country.photos[0]] },
+    twitter: { card: "summary_large_image", title, description: metaDescription, images: [country.photos[0]] },
   };
 }
 

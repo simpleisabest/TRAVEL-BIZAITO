@@ -331,6 +331,81 @@ const SPECS: Record<string, TravelCtaSpec> = {
     summary:
       "연말·해외 술자리 건배 순서: 3초 문장 → 잔은 상대보다 낮게 → 원샷 여부 확인 → 술 못 마시면 한 줄로 → 다음 날 일정 먼저",
   },
+  "korea-dulle-trail-4500km-complete-guide": {
+    mid: {
+      kicker: "284코스 · 4,530km",
+      hook: "네 길 중 어디부터 걸을까요 — 해파랑 750km, 서해랑 1,800km",
+      body: "본문 비교표 기준 — 해파랑길 50코스, 남파랑길 90코스, 서해랑길 109코스, DMZ 평화의 길 35코스. 하루 한 코스씩 걸으면 284일입니다.",
+      action: "국내 숙소·기차 제휴 보기",
+      target: "deals",
+    },
+    end: {
+      kicker: "첫 코스 정하기",
+      hook: "쉬움·14km 이하·대중교통 코스부터 시작해 보세요",
+      body: "서해랑길 93코스(12km·4시간)와 해파랑길 2코스(14km·5시간)가 첫 코스로 무난합니다.",
+      action: "초보 첫 코스 추천 보기",
+      target: "post:korea-dulle-trail-first-course-beginner",
+      alt: { label: "내 조건 경비 계산", target: "plan" },
+    },
+    summary:
+      "코리아둘레길 284코스 4,530km: 해파랑 750km·남파랑 1,470km·서해랑 1,800km·DMZ 510km. 하루 한 코스 284일",
+  },
+  "dmz-peace-trail-35-courses-reservation-guide": {
+    mid: {
+      kicker: "참가비 1인당 1만원",
+      hook: "예약은 투어일 전월 1일부터 8일 전까지만 받습니다",
+      body: "본문 기준 — 개인 선착순, 신청자 포함 20명(강화 30명·김포·고양·화천 40명), 만 8세 이상. 당일 미입금이면 자동 취소입니다.",
+      action: "기차·국내 숙소 제휴 보기",
+      target: "deals",
+    },
+    end: {
+      kicker: "출입 준비물 세 가지",
+      hook: "신분증 원본, 방문용 QR 문자, 집결지 안내 — 챙기셨나요",
+      body: "미성년자는 가족관계증명서 등으로 신분증을 대신할 수 있습니다. 파주·철원·연천 코스는 동반자 본인인증까지 마쳐야 합니다.",
+      action: "국내 여행 가이드 보기",
+      target: "guides",
+      alt: { label: "코리아둘레길 전체 가이드", target: "post:korea-dulle-trail-4500km-complete-guide" },
+    },
+    summary: "DMZ 평화의 길 예약: 투어일 전월 1일~8일 전, 1인당 1만원, 만 8세 이상, 신분증·방문 QR 지참",
+  },
+  "korea-dulle-trail-first-course-beginner": {
+    mid: {
+      kicker: "서해랑길 93코스 12km·4시간",
+      hook: "오이도역에서 버스 한 번이면 시작점입니다",
+      body: "본문 첫 코스 기준 — 93코스 12km·4시간·쉬움, 해파랑길 2코스 14km·5시간·쉬움, 서해랑길 48코스 10km·3시간 30분·쉬움.",
+      action: "국내 숙소 제휴 보기",
+      target: "deals",
+    },
+    end: {
+      kicker: "첫날 세 가지만",
+      hook: "따라가기 켜기, 버스 시간 메모, 스탬프함 위치",
+      body: "두루누비 앱 따라가기는 필수 경유지 7곳 중 3곳 이상을 통과하면 완보로 처리됩니다.",
+      action: "국내 여행 가이드 보기",
+      target: "guides",
+      alt: { label: "코리아둘레길 전체 가이드", target: "post:korea-dulle-trail-4500km-complete-guide" },
+    },
+    summary:
+      "코리아둘레길 첫 코스: 서해랑 93코스 12km·4시간(오이도역 99-3번), 해파랑 2코스 14km·5시간(해운대역), 서해랑 48코스 10km·3시간 30분",
+  },
+  "korea-dulle-trail-bicycle-vs-walking-only": {
+    mid: {
+      kicker: "걷기여행길 vs 자전거길",
+      hook: "코리아둘레길은 자전거로 완주할 수 있을까요",
+      body: "본문 결론 — 완보인증서는 걸어서 완보한 분께 발급됩니다. 자전거 종주는 국토종주 자전거길과 자전거 자유여행 대표코스 60선을 보세요.",
+      action: "국내 숙소·기차 제휴 보기",
+      target: "deals",
+    },
+    end: {
+      kicker: "도보 전용 구간",
+      hook: "이기대 계단, 하조대 군사지역, 제진검문소 이후는 내려서 걸어야 합니다",
+      body: "해안 도로와 나란한 해파랑길 일부 구간과 평탄한 서해랑길 구간은 라이딩으로 좋습니다.",
+      action: "국내 여행 가이드 보기",
+      target: "guides",
+      alt: { label: "코리아둘레길 전체 가이드", target: "post:korea-dulle-trail-4500km-complete-guide" },
+    },
+    summary:
+      "코리아둘레길 자전거: 공식은 걷기여행길, 완보인증서는 걸어서만. 라이딩은 동해안 자전거길·자전거 자유여행 60선, 도보 전용은 이기대·산악·DMZ",
+  },
 };
 
 /** 새 글도 CTA 없이 나가지 않게 — 글 제목과 요약으로 기본 카드를 만든다. */

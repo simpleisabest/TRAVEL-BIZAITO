@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { CopyButton } from "@/components/copy-button";
 import { BlogCtaCard } from "@/components/blog-cta-card";
+import { BlogAeo } from "@/components/blog-aeo";
+import { TRAVEL_AEO } from "@/data/post-aeo";
 import { travelCtaFor, travelMidSectionIndex } from "@/data/post-cta";
 import { postBySlug, postSlugs, posts } from "@/data/posts";
 import { countries, getCountry } from "@/data/countries";
@@ -75,6 +77,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   /** 글마다 다른 2단 CTA — 본문 45% 지점과 글 끝(2026-12-15 2단계). */
   const ctaSpec = travelCtaFor(post.slug, post.title.ko, post.deck.ko);
   const midSection = travelMidSectionIndex(post.sections);
+  const aeo = TRAVEL_AEO[post.slug];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -147,6 +150,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
 
             <p className="mt-10 border-t border-line pt-4 text-[11.5px] leading-relaxed text-muted">{dict.blog.photoCredits}</p>
+
+            {aeo ? <BlogAeo data={aeo} /> : null}
 
             {relatedDeals.length > 0 && (
               <section className="mt-8">

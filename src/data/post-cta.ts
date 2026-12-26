@@ -406,6 +406,27 @@ const SPECS: Record<string, TravelCtaSpec> = {
     summary:
       "코리아둘레길 자전거: 공식은 걷기여행길, 완보인증서는 걸어서만. 라이딩은 동해안 자전거길·자전거 자유여행 60선, 도보 전용은 이기대·산악·DMZ",
   },
+  "korea-dulle-trail-winter-walking-five-rules": {
+    "mid": {
+      "kicker": "겨울 해안 걷기",
+      "hook": "12월 말 서울 일몰은 오후 5시 20분 — 코스를 끝내야 하는 시간은 3시 20분입니다",
+      "body": "본문 기준 — 겨울은 12~14km·4~5시간·난이도 쉬움 코스, 오전 9~10시 출발이 기본입니다. 해파랑길 2코스(14km·5시간)처럼 짧은 코스부터 고릅니다.",
+      "action": "국내 숙소·기차 제휴 보기",
+      "target": "deals"
+    },
+    "end": {
+      "kicker": "겨울 첫 코스 정하기",
+      "hook": "한파·강풍특보가 있으면 다음 날로 미루고, 일몰 2시간 전까지 끝내세요",
+      "body": "두루누비 코스 공지의 통제·우회 안내와 기상청 특보를 전날 확인하고, 두루누비 앱 따라가기와 보조배터리를 챙깁니다.",
+      "action": "코리아둘레길 전체 가이드",
+      "target": "post:korea-dulle-trail-4500km-complete-guide",
+      "alt": {
+        "label": "초보 첫 코스 추천",
+        "target": "post:korea-dulle-trail-first-course-beginner"
+      }
+    },
+    "summary": "코리아둘레길 겨울 걷기: 12~14km·4~5시간·난이도 쉬움 코스, 오전 9~10시 출발, 일몰 2시간 전 종료, 한파·강풍·풍랑 특보 시 연기"
+  },
 };
 
 /** 새 글도 CTA 없이 나가지 않게 — 글 제목과 요약으로 기본 카드를 만든다. */

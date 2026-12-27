@@ -13,6 +13,7 @@ import { site } from "@/config/site";
 import { campsites, trails } from "@/data/camping";
 import { festivals } from "@/data/festivals";
 import { getDict, isLocale, locales } from "@/i18n";
+import { siteOgImage } from "@/lib/og-image";
 import {
   categoriesWithData,
   formatDate,
@@ -43,14 +44,23 @@ export async function generateMetadata({
   const chips = categoriesWithData(province.code)
     .slice(0, 4)
     .map((chip) => `${chip.ko} ${chip.count}`);
+  const ogTitle = `${province.ko} 여행 데이터 | 비자이토 트립`;
+  const ogDescription = `${chips.join(" · ")} — ${total.toLocaleString("ko-KR")}건`;
   return {
     title: `${province.ko} 축제·산·사찰·해수욕장 ${total.toLocaleString("ko-KR")}곳`,
     description: `${province.ko} 여행 데이터 ${total.toLocaleString("ko-KR")}건을 한 화면에. ${chips.join(" · ")} 목록과 지도 링크를 ${formatDate(radar.generatedAt)} 수집 기준으로 정리했습니다.`,
     alternates: { canonical: `/ko/radar/${province.code}/` },
     openGraph: {
-      title: `${province.ko} 여행 데이터 | 비자이토 트립`,
-      description: `${chips.join(" · ")} — ${total.toLocaleString("ko-KR")}건`,
+      title: ogTitle,
+      description: ogDescription,
       url: `${site.url}/ko/radar/${province.code}/`,
+      images: [siteOgImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: [siteOgImage.url],
     },
   };
 }

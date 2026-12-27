@@ -12,6 +12,7 @@ import {
 } from "@/components/radar-view";
 import { site } from "@/config/site";
 import { getDict, isLocale, locales } from "@/i18n";
+import { siteOgImage } from "@/lib/og-image";
 import {
   categoriesWithPlaced,
   formatDate,
@@ -32,14 +33,23 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
+  const ogTitle = "전국 여행 데이터 레이더 | 비자이토 트립";
+  const ogDescription = `전국 ${radar.stats.total.toLocaleString("ko-KR")}건 · ${formatDate(radar.generatedAt)} 수집`;
   return {
     title: "전국 여행 데이터 레이더 — 축제·산·사찰·해수욕장 실측 목록",
     description: `매일 아침 자동 수집으로 갱신되는 전국 여행 데이터 ${radar.stats.total.toLocaleString("ko-KR")}건. 시도별 축제·산·사찰·해수욕장·박물관 목록과 갱신 현황을 그대로 공개합니다.`,
     alternates: { canonical: "/ko/radar/" },
     openGraph: {
-      title: "전국 여행 데이터 레이더 | 비자이토 트립",
-      description: `전국 ${radar.stats.total.toLocaleString("ko-KR")}건 · ${formatDate(radar.generatedAt)} 수집`,
+      title: ogTitle,
+      description: ogDescription,
       url: `${site.url}/ko/radar/`,
+      images: [siteOgImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: [siteOgImage.url],
     },
   };
 }

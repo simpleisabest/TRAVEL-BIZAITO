@@ -5,6 +5,7 @@ import { PageShell } from "@/components/page-shell";
 import { CategoryChips, ItemList, RadarBreadcrumb, RadarFooterNote } from "@/components/radar-view";
 import { site } from "@/config/site";
 import { getDict, isLocale, locales } from "@/i18n";
+import { siteOgImage } from "@/lib/og-image";
 import {
   categoriesWithData,
   categoryByCode,
@@ -70,15 +71,23 @@ export async function generateMetadata({
   const leadLine = lead
     .map((item) => (item.elevation !== null ? `${item.name} ${item.elevation.toLocaleString("ko-KR")}m` : item.name))
     .join(" · ");
+  const ogTitle = `${province.short} ${category.ko} ${list.length}곳 | 비자이토 트립`;
+  const ogDescription = `${leadLine} 등 ${list.length}곳 — ${aggregates(list).join(" · ")}`;
   return {
     title: `${province.short} ${category.ko} ${list.length}곳 — ${leadNames} 위치·지도`,
     description: `${province.ko} ${category.ko} ${list.length}곳. ${leadLine} 등 위치·좌표·지도 링크를 한 페이지에 정리했습니다. ${formatDate(radar.generatedAt)} 기준.`,
     alternates: { canonical: `/ko/radar/${province.code}/${category.code}/` },
     openGraph: {
-      title: `${province.short} ${category.ko} ${list.length}곳 | 비자이토 트립`,
-      description: `${leadLine} 등 ${list.length}곳 — ${aggregates(list).join(" · ")}`,
+      title: ogTitle,
+      description: ogDescription,
       url: `${site.url}/ko/radar/${province.code}/${category.code}/`,
-      images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: `${province.short} ${category.ko} — 비자이토 트립` }],
+      images: [siteOgImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: [siteOgImage.url],
     },
   };
 }

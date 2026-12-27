@@ -6,6 +6,7 @@ import { RadarBreadcrumb, RadarFooterNote } from "@/components/radar-view";
 import { site } from "@/config/site";
 import { festivals } from "@/data/festivals";
 import { getDict, isLocale, locales } from "@/i18n";
+import { siteOgImage } from "@/lib/og-image";
 import {
   categoryByCode,
   detailItems,
@@ -42,14 +43,23 @@ export async function generateMetadata({
     item.elevation !== null ? `해발 ${item.elevation.toLocaleString("ko-KR")}m` : "",
     item.lat !== null && item.lng !== null ? `좌표 ${formatCoord(item)}` : "",
   ].filter(Boolean);
+  const ogTitle = `${item.name} | 비자이토 트립`;
+  const ogDescription = facts.join(" · ");
   return {
     title: `${item.name}${item.nameEn ? ` (${item.nameEn})` : ""} — ${facts.slice(0, 2).join(" ")}`,
     description: `${item.name} 위치·지도·주변 정보. ${facts.join(" · ")}. ${formatDate(item.collectedAt)} 수집 데이터 기준.`,
     alternates: { canonical: spotPath(item) },
     openGraph: {
-      title: `${item.name} | 비자이토 트립`,
-      description: facts.join(" · "),
+      title: ogTitle,
+      description: ogDescription,
       url: `${site.url}${spotPath(item)}`,
+      images: [siteOgImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: [siteOgImage.url],
     },
   };
 }
